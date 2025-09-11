@@ -1,0 +1,57 @@
+﻿@model ClaimSubmissionViewModel
+@{
+    ViewData["Title"] = "Submit Monthly Claim";
+    Layout = "_LayoutLecturer";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4>@ViewData["Title"]</h4>
+    </div>
+    <div class="card-body">
+        <form asp-action="SubmitClaim" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="MonthYear" class="form-label"></label>
+                        <input asp-for="MonthYear" class="form-control" type="month" />
+                        <span asp-validation-for="MonthYear" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label asp-for="HoursWorked" class="form-label"></label>
+                        <input asp-for="HoursWorked" class="form-control" />
+                        <span asp-validation-for="HoursWorked" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Hourly Rate</label>
+                        <input class="form-control" value="R @Model.HourlyRate" disabled />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group mb-3">
+                        <label class="form-label">Total Amount</label>
+                        <input class="form-control" value="R @Model.TotalAmount" disabled />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="form-label">Supporting Documents</label>
+                <input type="file" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="form-text text-muted">Upload PDF, JPG, or PNG files (max 5MB each)</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Submit Claim</button>
+            <a href="@Url.Action("Dashboard")" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
