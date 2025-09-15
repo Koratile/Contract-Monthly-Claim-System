@@ -1,5 +1,59 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<Contract_Monthly_Claim_System.Models.Claim>
 @{
+    ViewData["Title"] = "My Claims";
 }
+<div class="card">
+    <div class="card-header"><h5>My Claims History</h5></div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>@c.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@c.Hours</td>
+                                <td>R @c.Rate</td>
+                                <td>R @(c.Hours * c.Rate)</td>
+                                <td>
+                                    @if (c.Status == Contract_Monthly_Claim_System.Models.ClaimStatus.Approved)
+                                    {
+                                        <span class="badge bg-success">Approved</span>
+                                    }
+                                    else if (c.Status == Contract_Monthly_Claim_System.Models.ClaimStatus.Rejected)
+                                    {
+                                        <span class="badge bg-danger">Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">Pending</span>
+                                    }
+                                </td>
+                                <td>@c.SubmitDate.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5>No claims submitted yet</h5>
+                <p class="text-muted">Use the Submit Claim page to create your first claim.</p>
+            </div>
+        }
+    </div>
+</div>

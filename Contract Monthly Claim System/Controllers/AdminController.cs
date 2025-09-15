@@ -1,67 +1,71 @@
-﻿using Contract_Monthly_Claim_System.Models.ViewModel;
+﻿using Contract_Monthly_Claim_System.Data;
 using Contract_Monthly_Claim_System.Models;
+using Contract_Monthly_Claim_System.Models.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Contract_Monthly_Claim_System.Controllers
 {
     public class AdminController : Controller
     {
+        // Admin dashboard (simple hub)
         public IActionResult Dashboard()
         {
             return View();
         }
 
+        // Pending claims (pulls live claims)
         public IActionResult Pending()
         {
-            // Simulate pending claims (non-functional)
-            var pendingClaims = new List<PendingClaimViewModel>
-            {
-                new PendingClaimViewModel
+            var pending = ClaimRepository.GetPending()
+                .Select(c => new PendingClaimViewModel
                 {
-                    ClaimId = 1,
-                    LecturerName = "Dr. Smith",
-                    MonthYear = new DateTime(2024, 2, 1),
-                    Hours = 40,
-                    Rate = 250,
-                    SubmitDate = DateTime.Now.AddDays(-2)
-                },
-                new PendingClaimViewModel
-                {
-                    ClaimId = 2,
-                    LecturerName = "Prof. Johnson",
-                    MonthYear = new DateTime(2024, 2, 1),
-                    Hours = 35,
-                    Rate = 250,
-                    SubmitDate = DateTime.Now.AddDays(-1)
-                }
-            };
-            return View(pendingClaims);
+                    ClaimId = c.Id,
+                    LecturerName = c.LecturerName,
+                    MonthYear = c.MonthYear,
+                    Hours = c.Hours,
+                    Rate = c.Rate,
+                    SubmitDate = c.SubmitDate
+                })
+                .OrderByDescending(c => c.SubmitDate)
+                .ToList();
+
+            return View(pending);
         }
 
+        // Approved claims list
         public IActionResult Approved()
         {
-            // Simulate approved claims (non-functional)
-            var approvedClaims = new List<Claim>
-            {
-                new Claim { MonthYear = new DateTime(2024, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
-                new Claim { MonthYear = new DateTime(2023, 12, 1), Hours = 45, Status = ClaimStatus.Approved }
-            };
-            return View(approvedClaims);
+            var approved = ClaimRepository.GetAll()
+                .Where(c => c.Status == ClaimStatus.Approved)
+                .ToList();
+            return View(approved);
         }
 
+        // Approve a claim
         [HttpPost]
         public IActionResult ApproveClaim(int claimId)
         {
-            // Simulate approval (non-functional)
-            TempData["SuccessMessage"] = "Claim approved successfully!";
+            var claim = ClaimRepository.Get(claimId);
+            if (claim != null)
+            {
+                claim.Status = ClaimStatus.Approved;
+                ClaimRepository.Update(claim);
+                TempData["SuccessMessage"] = $"Claim {claimId} approved.";
+            }
             return RedirectToAction("Pending");
         }
 
+        // Reject a claim
         [HttpPost]
         public IActionResult RejectClaim(int claimId)
         {
-            // Simulate rejection (non-functional)
-            TempData["SuccessMessage"] = "Claim rejected!";
+            var claim = ClaimRepository.Get(claimId);
+            if (claim != null)
+            {
+                claim.Status = ClaimStatus.Rejected;
+                ClaimRepository.Update(claim);
+                TempData["SuccessMessage"] = $"Claim {claimId} rejected.";
+            }
             return RedirectToAction("Pending");
         }
     }

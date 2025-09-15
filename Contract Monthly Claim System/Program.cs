@@ -10,6 +10,9 @@ namespace Contract_Monthly_Claim_System
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Add MVC
+            builder.Services.AddControllersWithViews();
+
             // Add services to the container.
             builder.Services.AddControllersWithViews();
             builder.Services.AddSession();
@@ -22,6 +25,9 @@ namespace Contract_Monthly_Claim_System
                 options.Cookie.HttpOnly = true;
                 options.Cookie.IsEssential = true;
             });
+
+            // Allow views to access HttpContext (for session in _Layout)
+            builder.Services.AddHttpContextAccessor();
 
             var app = builder.Build();
 

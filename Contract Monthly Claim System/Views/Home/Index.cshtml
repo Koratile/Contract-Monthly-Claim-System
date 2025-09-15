@@ -1,12 +1,8 @@
 ﻿@{
-    ViewData["Title"] = "Contract Monthly Claim System";
-    Layout = "_Layout";
+    ViewData["Title"] = "Welcome";
 }
-
-<div class="text-center">
-    <h1 class="display-4">Welcome to CMCS</h1>
-    <p class="lead">Contract Monthly Claim System for Independent Contractors</p>
-    <div class="mt-5">
-        <a href="@Url.Action("Login")" class="btn btn-primary btn-lg">Login to System</a>
-    </div>
+<div class="text-center py-5">
+    <h1 class="display-5">Welcome to the Contract Monthly Claim System</h1>
+    <p class="lead">Prototype: submit and review monthly claims (demo mode)</p>
+    <a href="@Url.Action("Login","Home")" class="btn btn-primary btn-lg mt-3">Login</a>
 </div>

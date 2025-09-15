@@ -1,18 +1,23 @@
 namespace Contract_Monthly_Claim_System.Models
 {
+    /// <summary>
+    /// Claim model used by repository and views.
+    /// Added LecturerName for demo (since there's no identity system yet).
+    /// </summary>
     public class Claim
     {
         public int Id { get; set; }
-        public int UserId { get; set; }
+        public string LecturerName { get; set; } = string.Empty;
         public DateTime MonthYear { get; set; }
         public decimal Hours { get; set; }
-        public decimal Rate { get; set; } = 250; // Default hourly rate
+        public decimal Rate { get; set; } = 250m;
         public ClaimStatus Status { get; set; } = ClaimStatus.Pending;
         public DateTime SubmitDate { get; set; } = DateTime.Now;
     }
 
     public enum ClaimStatus
     {
+        Submitted,
         Pending,
         Approved,
         Rejected

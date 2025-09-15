@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Contract_Monthly_Claim_System.Models;
 
 namespace Contract_Monthly_Claim_System.Models.ViewModel
 {
@@ -13,12 +14,5 @@ namespace Contract_Monthly_Claim_System.Models.ViewModel
         public string Password { get; set; } = string.Empty;
 
         public RoleType Role { get; set; }
-    }
-
-    public enum RoleType
-    {
-        Lecturer,
-        Manager,
-        Coordinator
     }
 }

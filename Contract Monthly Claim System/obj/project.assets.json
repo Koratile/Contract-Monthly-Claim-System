@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
+      "projectUniqueName": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
       "projectName": "Contract Monthly Claim System",
-      "projectPath": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
+      "projectPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
       "packagesPath": "C:\\Users\\lab_services_student\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\obj\\",
+      "outputPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
