@@ -11,6 +11,7 @@
 <div class="row justify-content-center g-4">
     @if (role == "Lecturer")
     {
+        <!-- Submit Claim -->
         <div class="col-md-3">
             <div class="card p-3 feature-card">
                 <h5>Submit Claim</h5>
@@ -18,6 +19,8 @@
                 <a class="btn btn-primary" href="@Url.Action("SubmitClaim","Lecturer")">Start</a>
             </div>
         </div>
+
+        <!-- My Claims -->
         <div class="col-md-3">
             <div class="card p-3 feature-card">
                 <h5>My Claims</h5>
@@ -25,9 +28,28 @@
                 <a class="btn btn-primary" href="@Url.Action("History","Lecturer")">View</a>
             </div>
         </div>
+
+        <!-- Upload Supporting Documents -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>Upload Documents</h5>
+                <p class="text-muted">Upload supporting files separately.</p>
+                <a class="btn btn-primary" href="@Url.Action("UploadDocuments","Lecturer")">Upload</a>
+            </div>
+        </div>
+
+        <!-- Track Status -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>Track Status</h5>
+                <p class="text-muted">Check if your claims are Approved, Pending, or Rejected.</p>
+                <a class="btn btn-primary" href="@Url.Action("TrackStatus","Lecturer")">Track</a>
+            </div>
+        </div>
     }
     else if (role == "Coordinator" || role == "Manager")
     {
+        <!-- Pending Approvals -->
         <div class="col-md-3">
             <div class="card p-3 feature-card">
                 <h5>Pending Approvals</h5>
@@ -35,6 +57,8 @@
                 <a class="btn btn-primary" href="@Url.Action("Pending","Admin")">Open</a>
             </div>
         </div>
+
+        <!-- Approved Claims -->
         <div class="col-md-3">
             <div class="card p-3 feature-card">
                 <h5>Approved Claims</h5>

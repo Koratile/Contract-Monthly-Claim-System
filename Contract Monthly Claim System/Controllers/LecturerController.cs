@@ -51,9 +51,9 @@ namespace Contract_Monthly_Claim_System.Controllers
             // Dummy claims for demonstration
             var claims = new List<Claim>
             {
-                new Claim { Id = 1, MonthYear = new DateTime(2024, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
-                new Claim { Id = 2, MonthYear = new DateTime(2024, 2, 1), Hours = 35, Status = ClaimStatus.Pending },
-                new Claim { Id = 3, MonthYear = new DateTime(2024, 3, 1), Hours = 20, Status = ClaimStatus.Rejected }
+                new Claim { Id = 1, MonthYear = new DateTime(2025, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
+                new Claim { Id = 2, MonthYear = new DateTime(2025, 2, 1), Hours = 35, Status = ClaimStatus.Pending },
+                new Claim { Id = 3, MonthYear = new DateTime(2025, 3, 1), Hours = 20, Status = ClaimStatus.Rejected }
             };
             return View(claims);
         }
@@ -63,8 +63,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             // Keep history as dummy data
             var claims = new List<Claim>
             {
-                new Claim { MonthYear = new DateTime(2024, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
-                new Claim { MonthYear = new DateTime(2024, 2, 1), Hours = 35, Status = ClaimStatus.Pending }
+                new Claim { MonthYear = new DateTime(2025, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
+                new Claim { MonthYear = new DateTime(2025, 2, 1), Hours = 35, Status = ClaimStatus.Pending }
             };
             return View(claims);
         }
