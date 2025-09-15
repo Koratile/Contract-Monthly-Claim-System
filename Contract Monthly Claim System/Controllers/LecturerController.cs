@@ -26,34 +26,47 @@ namespace Contract_Monthly_Claim_System.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View(model);
+                // Non-functional placeholder
+                TempData["SuccessMessage"] = "Claim submitted successfully!";
+                return RedirectToAction("Dashboard");
             }
-
-            // Determine lecturer name from session (fallback)
-            var lecturerName = HttpContext.Session.GetString("UserName") ?? "Lecturer";
-
-            // Create Claim and add to repository
-            var claim = new Claim
-            {
-                LecturerName = lecturerName,
-                MonthYear = new DateTime(model.MonthYear.Year, model.MonthYear.Month, 1),
-                Hours = model.HoursWorked,
-                Rate = model.HourlyRate,
-                Status = ClaimStatus.Submitted
-            };
-
-            ClaimRepository.Add(claim);
-
-            TempData["SuccessMessage"] = "Claim submitted successfully (in-memory).";
-            return RedirectToAction("History");
+            return View(model);
         }
 
+        public IActionResult UploadDocuments()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult UploadDocuments(IFormFile file)
+        {
+            // Non-functional placeholder
+            TempData["SuccessMessage"] = "Document uploaded successfully!";
+            return RedirectToAction("Dashboard");
+        }
+
+        public IActionResult TrackStatus()
+        {
+            // Dummy claims for demonstration
+            var claims = new List<Claim>
+            {
+                new Claim { Id = 1, MonthYear = new DateTime(2024, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
+                new Claim { Id = 2, MonthYear = new DateTime(2024, 2, 1), Hours = 35, Status = ClaimStatus.Pending },
+                new Claim { Id = 3, MonthYear = new DateTime(2024, 3, 1), Hours = 20, Status = ClaimStatus.Rejected }
+            };
+            return View(claims);
+        }
         // Show lecturer's claims
         public IActionResult History()
         {
-            var lecturerName = HttpContext.Session.GetString("UserName") ?? "Lecturer";
-            var myClaims = ClaimRepository.GetByLecturer(lecturerName).OrderByDescending(c => c.SubmitDate).ToList();
-            return View(myClaims);
+            // Keep history as dummy data
+            var claims = new List<Claim>
+            {
+                new Claim { MonthYear = new DateTime(2024, 1, 1), Hours = 40, Status = ClaimStatus.Approved },
+                new Claim { MonthYear = new DateTime(2024, 2, 1), Hours = 35, Status = ClaimStatus.Pending }
+            };
+            return View(claims);
         }
     }
 }

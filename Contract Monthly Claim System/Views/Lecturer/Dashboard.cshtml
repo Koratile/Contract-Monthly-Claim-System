@@ -1,24 +1,46 @@
 ﻿@{
     ViewData["Title"] = "Lecturer Dashboard";
+    Layout = "_LayoutLecturer";
 }
+
 <div class="row">
+    <!-- Submit Claim -->
     <div class="col-md-4">
-        <div class="card p-3">
-            <h5>Submit New Claim</h5>
-            <p class="text-muted">Submit your monthly claim with supporting documents</p>
-            <a href="@Url.Action("SubmitClaim")" class="btn btn-primary">Submit Claim</a>
+        <div class="card text-white bg-primary mb-3 feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Submit New Claim</h5>
+                <p class="card-text">Submit your monthly claim with supporting documents</p>
+                <a href="@Url.Action("SubmitClaim")" class="btn btn-light">Submit Claim</a>
+            </div>
         </div>
     </div>
+
+    <!-- Upload Documents -->
     <div class="col-md-4">
-        <div class="card p-3">
-            <h5>Claim History</h5>
-            <p class="text-muted">View your previous claims and their status</p>
-            <a href="@Url.Action("History")" class="btn btn-primary">View History</a>
+        <div class="card text-white bg-info mb-3 feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Upload Supporting Documents</h5>
+                <p class="card-text">Upload files separately for admin review</p>
+                <a href="@Url.Action("UploadDocuments")" class="btn btn-light">Upload</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Claim Status -->
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 feature-card">
+            <div class="card-body">
+                <h5 class="card-title">Track Claim Status</h5>
+                <p class="card-text">View whether your claims are Approved, Pending, or Rejected</p>
+                <a href="@Url.Action("TrackStatus")" class="btn btn-light">Track Status</a>
+            </div>
         </div>
     </div>
 </div>
 
 @if (TempData["SuccessMessage"] != null)
 {
-    <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+    <div class="alert alert-success mt-3">
+        @TempData["SuccessMessage"]
+    </div>
 }

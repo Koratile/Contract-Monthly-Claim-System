@@ -75,9 +75,13 @@
 
                     @if (role == "Lecturer")
                     {
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Lecturer")">Dashboard</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">Submit Claim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments","Lecturer")">Upload Documents</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus","Lecturer")">Track Status</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("History","Lecturer")">My Claims</a></li>
                     }
+
                     else if (role == "Coordinator" || role == "Manager")
                     {
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending","Admin")">Pending</a></li>
