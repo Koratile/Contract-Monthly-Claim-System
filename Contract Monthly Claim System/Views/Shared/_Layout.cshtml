@@ -71,21 +71,21 @@
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Home")">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Home")">🏠Dashboard</a></li>
 
-                    @if (role == "Lecturer")
+                    @if (role == "👥Lecturer")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Lecturer")">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">Submit Claim</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments","Lecturer")">Upload Documents</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus","Lecturer")">Track Status</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History","Lecturer")">My Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Lecturer")">🏠Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">📝Submit Claim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments","Lecturer")">📎Upload Documents</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus","Lecturer")">📊Track Status</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History","Lecturer")">📂My Claims</a></li>
                     }
 
-                    else if (role == "Coordinator" || role == "Manager")
+                    else if (role == "👥Coordinator" || role == "👥Manager")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending","Admin")">Pending</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved","Admin")">Approved</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending","Admin")">⏳Pending</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved","Admin")">✅Approved</a></li>
                     }
                 </ul>
 
@@ -102,7 +102,7 @@
                     </div>
                     @if (!string.IsNullOrEmpty(role) && role != "Guest")
                     {
-                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout","Home")">Logout</a>
+                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout","Home")">🚪Logout</a>
                     }
                 </div>
             </div>

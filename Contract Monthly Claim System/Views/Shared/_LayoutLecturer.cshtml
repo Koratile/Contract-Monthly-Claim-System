@@ -14,12 +14,13 @@
                 📋 Lecturer Portal
             </a>
             <div class="navbar-nav ms-auto">
-                <a class="nav-link" href="@Url.Action("Dashboard")">Dashboard</a>
-                <a class="nav-link" href="@Url.Action("SubmitClaim")">Submit Claim</a>
-                <a class="nav-link" href="@Url.Action("UploadDocuments", "Lecturer")">Upload Documents</a>
-                <a class="nav-link" href="@Url.Action("TrackStatus")">Track Status</a>
-                <a class="nav-link" href="@Url.Action("History")">History</a>
-                <a class="nav-link" href="@Url.Action("Index", "Home")">Logout</a>
+                <a class="nav-link" href="@Url.Action("Dashboard")">🏠 Dashboard</a>
+                <a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">📝 Submit Claim</a>
+                <a class="nav-link" href="@Url.Action("History","Lecturer")">📂 My Claims</a>
+                <a class="nav-link" href="@Url.Action("UploadDocuments","Lecturer")">📎 Upload Documents</a>
+                <a class="nav-link" href="@Url.Action("TrackStatus","Lecturer")">📊 Track Status</a>
+                <a class="nav-link" href="@Url.Action("Logout","Home")">🚪 Logout</a>
+
             </div>
         </div>
     </nav>

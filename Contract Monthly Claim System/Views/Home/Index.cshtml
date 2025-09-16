@@ -1,8 +1,95 @@
 ﻿@{
-    ViewData["Title"] = "Welcome";
+    ViewData["Title"] = "Welcome to CMCS";
+    Layout = "_Layout";
 }
-<div class="text-center py-5">
-    <h1 class="display-5">Welcome to the Contract Monthly Claim System</h1>
-    <p class="lead">Prototype: submit and review monthly claims (demo mode)</p>
-    <a href="@Url.Action("Login","Home")" class="btn btn-primary btn-lg mt-3">Login</a>
+
+<div class="container-fluid py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Prototype Note -->
+            <div class="card shadow-sm mb-5" style="border: 2px solid #0074b7;">
+                <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
+                    <h5 class="mb-0">🚀 Demonstration Prototype</h5>
+                </div>
+                <div class="card-body text-center">
+                    <p class="text-muted mb-0">
+                        This system is a <strong>prototype</strong>.
+                        All claims and documents shown here are <em>mock data</em> for testing purposes only.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Demo Login Cards -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 feature-card">
+                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
+                            <h6 class="mb-0">👨‍🏫 Lecturer</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div style="font-size: 3rem;">👨‍🏫</div>
+                            <p class="text-muted small my-3">Submit claims and track claim status.</p>
+                            <a href="@Url.Action("Login", "Home")?role=Lecturer"
+                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
+                                Login as Lecturer
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 feature-card">
+                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
+                            <h6 class="mb-0">👔 Coordinator</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div style="font-size: 3rem;">👔</div>
+                            <p class="text-muted small my-3">Review and approve submitted claims.</p>
+                            <a href="@Url.Action("Login", "Home")?role=Coordinator"
+                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
+                                Login as Coordinator
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm border-0 feature-card">
+                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
+                            <h6 class="mb-0">💼 Manager</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div style="font-size: 3rem;">💼</div>
+                            <p class="text-muted small my-3">Final approvals and overall oversight.</p>
+                            <a href="@Url.Action("Login", "Home")?role=Manager"
+                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
+                                Login as Manager
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<style>
+    .card {
+        border-radius: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+    }
+
+    .btn {
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    .card-header {
+        border-bottom: none;
+    }
+</style>

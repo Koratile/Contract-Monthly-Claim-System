@@ -1,46 +1,46 @@
 ﻿@{
     ViewData["Title"] = "Lecturer Dashboard";
-    Layout = "_LayoutLecturer";
 }
 
-<div class="row">
+<div class="text-center mb-4">
+    <h2>Lecturer Dashboard</h2>
+    <p class="text-muted">Quick access to lecturer features</p>
+</div>
+
+<div class="row justify-content-center g-4">
     <!-- Submit Claim -->
-    <div class="col-md-4">
-        <div class="card text-white bg-primary mb-3 feature-card">
-            <div class="card-body">
-                <h5 class="card-title">Submit New Claim</h5>
-                <p class="card-text">Submit your monthly claim with supporting documents</p>
-                <a href="@Url.Action("SubmitClaim")" class="btn btn-light">Submit Claim</a>
-            </div>
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-3 feature-card d-flex flex-column">
+            <h5 class="mb-3">Submit Claim</h5>
+            <p class="text-muted flex-grow-1">Create a new monthly claim.</p>
+            <a class="btn btn-primary mt-auto" href="@Url.Action("SubmitClaim","Lecturer")">Start</a>
+        </div>
+    </div>
+
+    <!-- My Claims -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-3 feature-card d-flex flex-column">
+            <h5 class="mb-3">My Claims</h5>
+            <p class="text-muted flex-grow-1">View your claim history.</p>
+            <a class="btn btn-primary mt-auto" href="@Url.Action("History","Lecturer")">View</a>
         </div>
     </div>
 
     <!-- Upload Documents -->
-    <div class="col-md-4">
-        <div class="card text-white bg-info mb-3 feature-card">
-            <div class="card-body">
-                <h5 class="card-title">Upload Supporting Documents</h5>
-                <p class="card-text">Upload files separately for admin review</p>
-                <a href="@Url.Action("UploadDocuments")" class="btn btn-light">Upload</a>
-            </div>
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-3 feature-card d-flex flex-column">
+            <h5 class="mb-3">Upload Documents</h5>
+            <p class="text-muted flex-grow-1">Upload supporting files separately.</p>
+            <a class="btn btn-primary mt-auto" href="@Url.Action("UploadDocuments","Lecturer")">Upload</a>
         </div>
     </div>
 
-    <!-- Track Claim Status -->
-    <div class="col-md-4">
-        <div class="card text-white bg-success mb-3 feature-card">
-            <div class="card-body">
-                <h5 class="card-title">Track Claim Status</h5>
-                <p class="card-text">View whether your claims are Approved, Pending, or Rejected</p>
-                <a href="@Url.Action("TrackStatus")" class="btn btn-light">Track Status</a>
-            </div>
+    <!-- Track Status -->
+    <div class="col-md-3">
+        <div class="card h-100 text-center p-3 feature-card d-flex flex-column">
+            <h5 class="mb-3">Track Status</h5>
+            <p class="text-muted flex-grow-1">Check if your claims are Approved, Pending, or Rejected.</p>
+            <a class="btn btn-primary mt-auto" href="@Url.Action("TrackStatus","Lecturer")">Track</a>
         </div>
     </div>
 </div>
-
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success mt-3">
-        @TempData["SuccessMessage"]
-    </div>
-}
