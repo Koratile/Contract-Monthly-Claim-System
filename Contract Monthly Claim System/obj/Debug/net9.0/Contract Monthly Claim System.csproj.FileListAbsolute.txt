@@ -97,8 +97,11 @@ C:\Users\lab_services_student\Desktop\C# Exercises\repos\CMCS\Contract Monthly C
 C:\Users\lab_services_student\Desktop\C# Exercises\repos\CMCS\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.genruntimeconfig.cache
 C:\Users\lab_services_student\Desktop\C# Exercises\repos\CMCS\Contract Monthly Claim System\obj\Debug\net9.0\ref\Contract Monthly Claim System.dll
 <<<<<<< HEAD
+<<<<<<< HEAD
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\rpswa.dswa.cache.json
 =======
+=======
+>>>>>>> 298efbe0d525f3d4ef6d2d1567ce11c9e120d1ad
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\appsettings.Development.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\appsettings.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\Contract Monthly Claim System.staticwebassets.runtime.json
@@ -108,6 +111,9 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\Contract Monthly Claim System.runtimeconfig.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\Contract Monthly Claim System.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\bin\Debug\net9.0\Contract Monthly Claim System.pdb
+<<<<<<< HEAD
+>>>>>>> 298efbe0d525f3d4ef6d2d1567ce11c9e120d1ad
+=======
 >>>>>>> 298efbe0d525f3d4ef6d2d1567ce11c9e120d1ad
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.GeneratedMSBuildEditorConfig.editorconfig
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.AssemblyInfoInputs.cache
@@ -117,9 +123,12 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.RazorAssemblyInfo.cache
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.RazorAssemblyInfo.cs
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.sourcelink.json
+<<<<<<< HEAD
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\refint\Contract Monthly Claim System.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.pdb
+=======
+>>>>>>> 298efbe0d525f3d4ef6d2d1567ce11c9e120d1ad
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\bundle\Contract Monthly Claim System.styles.css
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\projectbundle\Contract Monthly Claim System.bundle.scp.css
@@ -197,9 +206,17 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets\msbuild.buildTransitive.Contract Monthly Claim System.props
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets.pack.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+<<<<<<< HEAD
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.genruntimeconfig.cache
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\ref\Contract Monthly Claim System.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\rjimswa.dswa.cache.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets.build.json.cache
+=======
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.dll
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\refint\Contract Monthly Claim System.dll
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.pdb
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.genruntimeconfig.cache
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\ref\Contract Monthly Claim System.dll
+>>>>>>> 298efbe0d525f3d4ef6d2d1567ce11c9e120d1ad

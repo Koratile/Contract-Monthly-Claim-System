@@ -2,6 +2,8 @@ using Contract_Monthly_Claim_System.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Contract_Monthly_Claim_System.Hubs;
+using Microsoft.EntityFrameworkCore;
 
 namespace Contract_Monthly_Claim_System
 {
@@ -39,6 +41,9 @@ namespace Contract_Monthly_Claim_System
 
             // SignalR for real-time updates
             builder.Services.AddSignalR();
+
+            // Allow views to access HttpContext (for session in _Layout)
+            builder.Services.AddHttpContextAccessor();
 
             var app = builder.Build();
 
