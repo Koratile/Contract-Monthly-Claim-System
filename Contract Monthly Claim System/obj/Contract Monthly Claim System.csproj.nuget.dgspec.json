@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj": {}
+    "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj": {}
   },
   "projects": {
-    "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj": {
+    "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
+        "projectUniqueName": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
         "projectName": "Contract Monthly Claim System",
-        "projectPath": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
+        "projectPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Contract Monthly Claim System.csproj",
         "packagesPath": "C:\\Users\\lab_services_student\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\lab_services_student\\Desktop\\C# Exercises\\repos\\CMCS\\Contract Monthly Claim System\\obj\\",
+        "outputPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -44,11 +44,23 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.100"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.10, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.10, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -68,7 +80,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

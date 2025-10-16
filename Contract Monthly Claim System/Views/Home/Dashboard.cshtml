@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+    var role = ViewBag.Role as string ?? "Guest";
+}
+
+<div class="text-center mb-4">
+    <h2>Dashboard</h2>
+    <p class="text-muted">Role: <strong>@role</strong></p>
+</div>
+
+<div class="row justify-content-center g-4">
+    @if (role == "Lecturer")
+    {
+        <!-- Submit Claim -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>📝Submit Claim</h5>
+                <p class="text-muted">Create a new monthly claim.</p>
+                <a class="btn btn-primary" href="@Url.Action("SubmitClaim","Lecturer")">Start</a>
+            </div>
+        </div>
+
+        <!-- My Claims -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>📂My Claims</h5>
+                <p class="text-muted">View your claim history.</p>
+                <a class="btn btn-primary" href="@Url.Action("History","Lecturer")">View</a>
+            </div>
+        </div>
+
+        <!-- Upload Supporting Documents -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>📎Upload Documents</h5>
+                <p class="text-muted">Upload supporting files separately.</p>
+                <a class="btn btn-primary" href="@Url.Action("UploadDocuments","Lecturer")">Upload</a>
+            </div>
+        </div>
+
+        <!-- Track Status -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>📊Track Status</h5>
+                <p class="text-muted">Check if your claims are Approved, Pending, or Rejected.</p>
+                <a class="btn btn-primary" href="@Url.Action("TrackStatus","Lecturer")">Track</a>
+            </div>
+        </div>
+    }
+    else if (role == "Coordinator" || role == "Manager")
+    {
+        <!-- Pending Approvals -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>Pending Approvals</h5>
+                <p class="text-muted">Review and approve submitted claims.</p>
+                <a class="btn btn-primary" href="@Url.Action("Pending","Admin")">Open</a>
+            </div>
+        </div>
+
+        <!-- Approved Claims -->
+        <div class="col-md-3">
+            <div class="card p-3 feature-card">
+                <h5>Approved Claims</h5>
+                <p class="text-muted">View already approved claims.</p>
+                <a class="btn btn-primary" href="@Url.Action("Approved","Admin")">Open</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="col-12">
+            <p class="text-center">Please <a href="@Url.Action("Login","Home")">login</a> to access the system features.</p>
+        </div>
+    }
+</div>

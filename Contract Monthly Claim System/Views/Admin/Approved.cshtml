@@ -1,5 +1,45 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model List<Contract_Monthly_Claim_System.Models.Claim>
 @{
+    ViewData["Title"] = "Approved Claims";
 }
+<div class="card">
+    <div class="card-header"><h5>Approved Claims</h5></div>
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Lecturer</th>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Amount</th>
+                            <th>Approved On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var c in Model)
+                        {
+                            <tr>
+                                <td>@c.Id</td>
+                                <td>@c.LecturerName</td>
+                                <td>@c.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@c.Hours</td>
+                                <td>R @(c.Hours * c.Rate)</td>
+                                <td>@c.SubmitDate.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5>No approved claims yet</h5>
+            </div>
+        }
+    </div>
+</div>

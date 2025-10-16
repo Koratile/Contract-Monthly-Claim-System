@@ -1,3 +1,4 @@
+using Contract_Monthly_Claim_System.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -9,6 +10,9 @@ namespace Contract_Monthly_Claim_System
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Add MVC
+            builder.Services.AddControllersWithViews();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -23,7 +27,27 @@ namespace Contract_Monthly_Claim_System
                 options.Cookie.IsEssential = true;
             });
 
+            // Database Configuration
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+                options.UseSqlite("Data Source=cmcs.db"));
+
+            // SignalR for real-time updates
+            builder.Services.AddSignalR();
+
+            // Allow views to access HttpContext (for session in _Layout)
+            builder.Services.AddHttpContextAccessor();
+
+            // SignalR for real-time updates
+            builder.Services.AddSignalR();
+
             var app = builder.Build();
+
+            // Ensure database is created
+            using (var scope = app.Services.CreateScope())
+            {
+                var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                db.Database.EnsureCreated();
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -41,6 +65,8 @@ namespace Contract_Monthly_Claim_System
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.MapHub<ClaimHub>("/claimHub");
 
             app.Run();
         }

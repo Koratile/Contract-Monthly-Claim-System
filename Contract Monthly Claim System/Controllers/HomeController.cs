@@ -1,5 +1,3 @@
-using System.Diagnostics;
-using Contract_Monthly_Claim_System.Models;
 using Contract_Monthly_Claim_System.Models.ViewModel;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,31 +5,46 @@ namespace Contract_Monthly_Claim_System.Controllers
 {
     public class HomeController : Controller
     {
+        // Landing page
         public IActionResult Index()
         {
             return View();
         }
 
+        // Show login view
         public IActionResult Login()
         {
-            return View();
+            return View(new LoginViewModel());
         }
 
+        // POST login: stores Role and UserName in Session for demo purposes
         [HttpPost]
         public IActionResult Login(LoginViewModel model)
         {
-            // Simulate authentication (non-functional prototype)
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                // Redirect based on role
-                return model.Role switch
-                {
-                    RoleType.Lecturer => RedirectToAction("Dashboard", "Lecturer"),
-                    RoleType.Coordinator or RoleType.Manager => RedirectToAction("Dashboard", "Admin"),
-                    _ => RedirectToAction("Index")
-                };
+                return View(model);
             }
-            return View(model);
+
+            // validate credentials; here we store session values for demo
+            HttpContext.Session.SetString("Role", model.Role.ToString());
+            HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]);
+
+            return RedirectToAction("Dashboard");
+        }
+
+        // Dashboard: role-aware (profile)
+        public IActionResult Dashboard()
+        {
+            var role = HttpContext.Session.GetString("Role") ?? "Guest";
+            ViewBag.Role = role;
+            return View();
+        }
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Index");
         }
     }
 }
