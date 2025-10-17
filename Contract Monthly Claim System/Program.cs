@@ -30,8 +30,9 @@ namespace Contract_Monthly_Claim_System
             });
 
             // Database Configuration
+            var conn = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=cmcs.db";
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlite("Data Source=cmcs.db"));
+                options.UseSqlite(conn));
 
             // SignalR for real-time updates
             builder.Services.AddSignalR();

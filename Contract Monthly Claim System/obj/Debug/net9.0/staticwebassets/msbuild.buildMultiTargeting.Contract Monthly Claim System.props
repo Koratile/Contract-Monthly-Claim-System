@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Contract Monthly Claim System.props" />
-</Project>
