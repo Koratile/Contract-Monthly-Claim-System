@@ -1,42 +1,117 @@
 ﻿@model Contract_Monthly_Claim_System.Models.ViewModel.ClaimSubmissionViewModel
 @{
-    ViewData["Title"] = "Submit Claim";
+    ViewData["Title"] = "Submit Monthly Claim";
     Layout = "_LayoutLecturer";
 }
-<div class="card">
-    <div class="card-header"><h5>Submit Monthly Claim</h5></div>
-    <div class="card-body">
-        <form asp-action="SubmitClaim" method="post" enctype="multipart/form-data">
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white py-3">
+        <h4 class="mb-0">
+            <i class="bi bi-file-earmark-plus"></i> Submit Monthly Claim
+        </h4>
+    </div>
+
+    <div class="card-body p-4">
+        <form asp-action="SubmitClaim" method="post" enctype="multipart/form-data" id="claimForm" novalidate>
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label asp-for="MonthYear" class="form-label"></label>
-                    <input asp-for="MonthYear" class="form-control" type="month" />
-                    <span asp-validation-for="MonthYear" class="text-danger"></span>
+                    <label asp-for="MonthYear" class="form-label fw-semibold text-dark"></label>
+                    <input asp-for="MonthYear" class="form-control form-control-lg" type="month" required />
+                    <span asp-validation-for="MonthYear" class="text-danger small"></span>
                 </div>
+
                 <div class="col-md-6 mb-3">
-                    <label asp-for="HoursWorked" class="form-label"></label>
-                    <input asp-for="HoursWorked" class="form-control" />
-                    <span asp-validation-for="HoursWorked" class="text-danger"></span>
+                    <label asp-for="HoursWorked" class="form-label fw-semibold text-dark"></label>
+                    <input asp-for="HoursWorked" class="form-control form-control-lg" placeholder="e.g. 40" required />
+                    <span asp-validation-for="HoursWorked" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold text-dark">Hourly Rate</label>
+                    <input class="form-control form-control-lg" value="R @Model.HourlyRate" readonly />
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold text-dark">Total Amount</label>
+                    <input class="form-control form-control-lg" value="R @Model.TotalAmount" readonly id="totalAmount" />
                 </div>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Hourly Rate</label>
-                <input class="form-control" value="R @Model.HourlyRate" readonly />
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Total Amount</label>
-                <input class="form-control" value="R @Model.TotalAmount" readonly />
+                <label asp-for="AdditionalNotes" class="form-label fw-semibold text-dark"></label>
+                <textarea asp-for="AdditionalNotes" class="form-control" rows="3"
+                          placeholder="Optional: Add any additional information about this claim..."></textarea>
+                <span asp-validation-for="AdditionalNotes" class="text-danger small"></span>
             </div>
 
-            <div class="mb-3">
-                <label class="form-label">Supporting Documents</label>
-                <input type="file" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png" />
+            <div class="mb-4">
+                <label asp-for="Documents" class="form-label fw-semibold text-dark">Supporting Documents</label>
+                <input asp-for="Documents" type="file" class="form-control" multiple
+                       accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png" id="fileInput" />
+                <div class="form-text text-muted">
+                    <i class="bi bi-info-circle"></i> Accepted formats: @Model.AcceptedFileTypes
+                </div>
+                <ul id="fileList" class="mt-2 text-muted small"></ul>
+                <span asp-validation-for="Documents" class="text-danger small"></span>
             </div>
 
-            <button type="submit" class="btn btn-primary">Submit Claim</button>
-            <a class="btn btn-secondary" href="@Url.Action("Dashboard","Home")">Cancel</a>
+            <div class="d-flex justify-content-start gap-3">
+                <button type="submit" class="btn btn-primary px-4 py-2" id="submitBtn" disabled>
+                    <i class="bi bi-check-circle"></i> Submit Claim
+                </button>
+                <a href="@Url.Action("Dashboard")" class="btn btn-outline-secondary px-4 py-2">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </a>
+            </div>
         </form>
     </div>
 </div>
 
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show bg-success text-white" role="alert">
+            <div class="toast-header bg-success text-white">
+                <strong class="me-auto">Success</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                @TempData["SuccessMessage"]
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Real-time total amount calculation
+        document.getElementById('HoursWorked').addEventListener('input', function () {
+            const hours = parseFloat(this.value) || 0;
+            const rate = parseFloat('@Model.HourlyRate');
+            const total = hours * rate;
+            document.getElementById('totalAmount').value = 'R ' + total.toFixed(2);
+        });
+
+        // Enable submit button when form is valid
+        const form = document.getElementById('claimForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('input', () => {
+            submitBtn.disabled = !form.checkValidity();
+        });
+
+        // Live file preview
+        document.getElementById('fileInput').addEventListener('change', function () {
+            const list = document.getElementById('fileList');
+            list.innerHTML = '';
+            for (const file of this.files) {
+                const li = document.createElement('li');
+                li.textContent = file.name;
+                list.appendChild(li);
+            }
+        });
+    </script>
+}

@@ -219,3 +219,4 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.pdb
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.genruntimeconfig.cache
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\ref\Contract Monthly Claim System.dll
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
