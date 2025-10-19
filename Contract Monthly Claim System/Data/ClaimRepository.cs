@@ -1,4 +1,5 @@
-﻿using Contract_Monthly_Claim_System.Models;
+﻿/*
+using Contract_Monthly_Claim_System.Models;
 using System.Collections.Concurrent;
 
 namespace Contract_Monthly_Claim_System.Data
@@ -62,4 +63,4 @@ namespace Contract_Monthly_Claim_System.Data
         public static bool Delete(int id) => _claims.TryRemove(id, out _);
     }
 }
-
+*/ //commented out

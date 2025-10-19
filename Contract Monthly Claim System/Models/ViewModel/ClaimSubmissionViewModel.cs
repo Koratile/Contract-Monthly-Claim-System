@@ -30,7 +30,7 @@ namespace Contract_Monthly_Claim_System.Models.ViewModel
         [Display(Name = "Supporting Documents")]
         public List<IFormFile>? Documents { get; set; }
 
-        [Display(Name = "Accepted File Types")]
-        public string AcceptedFileTypes  => "PDF, Word, Excel, JPG, PNG (Max 5MB each)";
+        [Display(Name = "Accepted File Types: PDF, Word, Excel (max 5MB)")]
+        public string AcceptedFileTypes  => "PDF, Word, Excel (Max 5MB each)";
     }
 }

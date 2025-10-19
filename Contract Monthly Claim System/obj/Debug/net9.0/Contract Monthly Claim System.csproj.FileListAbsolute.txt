@@ -145,7 +145,6 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\bundle\Contract Monthly Claim System.styles.css
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\scopedcss\projectbundle\Contract Monthly Claim System.bundle.scp.css
-C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\compressed\tklhu84eob-b9sayid5wm.gz
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\compressed\eo86o0jfdd-61n19gt1b8.gz
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\compressed\2vlewkmvy3-xtxxf3hu2r.gz
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\compressed\jz4a2qi4jl-t1cqhe9u97.gz
@@ -220,3 +219,4 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contr
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\Contract Monthly Claim System.genruntimeconfig.cache
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\ref\Contract Monthly Claim System.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\obj\Debug\net9.0\compressed\tklhu84eob-b9sayid5wm.gz

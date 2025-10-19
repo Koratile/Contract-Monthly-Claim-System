@@ -61,6 +61,10 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\Uploads\1\e20da259-44bc-40b9-99e3-aad1c1ec5def.pdf
+wwwroot\Uploads\2\d46a575e-9f30-4299-b0b2-40987cd388c3.docx
+wwwroot\Uploads\3\a7bc0635-b6ea-420e-b24f-15ed481717ff.docx
+wwwroot\Uploads\4\d6f8fcb5-1293-4a4e-b666-566b268c9335.docx
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\wwwroot\css\site.css
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\wwwroot\favicon.ico
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\Contract Monthly Claim System\wwwroot\js\site.js

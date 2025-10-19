@@ -4,15 +4,15 @@
     Layout = "_LayoutLecturer";
 }
 
-<div class="card">
-    <div class="card-header">
-        <h4><i class="bi bi-clipboard-check"></i> Track My Claims</h4>
+<div class="card shadow-sm border-0">
+    <div class="card-header text-dark py-3" style="background-color: #bfd7ed;">
+        <h4 class="mb-0"><i class="bi bi-clipboard-check"></i> Track My Claims</h4>
     </div>
     <div class="card-body">
         @if (Model.Any())
         {
-            <table class="table table-hover">
-                <thead>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
                     <tr>
                         <th>Period</th>
                         <th>Hours</th>
@@ -20,31 +20,80 @@
                         <th>Total</th>
                         <th>Status</th>
                         <th>Submitted</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var claim in Model)
                     {
+                        var progress = claim.Status switch
+                        {
+                            ClaimStatus.Submitted => 25,
+                            ClaimStatus.Pending => 50,
+                            ClaimStatus.Approved => 100,
+                            ClaimStatus.Rejected => 100,
+                            _ => 0
+                        };
+
+                        var progressColor = claim.Status switch
+                        {
+                            ClaimStatus.Submitted => "bg-submitted",
+                            ClaimStatus.Pending => "bg-warning",
+                            ClaimStatus.Approved => "bg-success",
+                            ClaimStatus.Rejected => "bg-danger",
+                            _ => "bg-secondary"
+                        };
+
                         <tr>
                             <td>@claim.MonthYear.ToString("MMM yyyy")</td>
                             <td>@claim.Hours</td>
                             <td>R @claim.Rate</td>
-                            <td>R @(claim.Hours * claim.Rate)</td>
+                            <td>R @claim.TotalAmount</td>
                             <td>
-                                @if (claim.Status == ClaimStatus.Approved)
-                                {
-                                    <span class="badge bg-success">Approved</span>
-                                }
-                                else if (claim.Status == ClaimStatus.Rejected)
-                                {
-                                    <span class="badge bg-danger">Rejected</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-warning">Pending</span>
-                                }
+                                <span class="badge @progressColor">
+                                    @claim.Status.ToString()
+                                </span>
                             </td>
                             <td>@claim.SubmitDate.ToString("dd MMM yyyy")</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary" type="button" data-bs-toggle="collapse" data-bs-target="#details-@claim.Id">
+                                    View Details
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="collapse" id="details-@claim.Id">
+                            <td colspan="7">
+                                <div class="p-3 bg-light border rounded">
+                                    <strong>Additional Notes:</strong>
+                                    <p>@claim.AdditionalNotes ?? "None"</p>
+
+                                    <strong>Progress:</strong>
+                                    <div class="progress mb-2" style="height: 20px;">
+                                        <div class="progress-bar @progressColor" role="progressbar" style="width: @progress%" aria-valuenow="@progress" aria-valuemin="0" aria-valuemax="100">
+                                            @progress%
+                                        </div>
+                                    </div>
+
+                                    <strong>Uploaded Documents:</strong>
+                                    @if (claim.Documents.Any())
+                                    {
+                                        <ul class="list-unstyled">
+                                            @foreach (var doc in claim.Documents)
+                                            {
+                                                <li>
+                                                    <i class="bi bi-file-earmark-text"></i>
+                                                    <a href="/@doc.StoragePath" target="_blank">@doc.FileName</a>
+                                                    <span class="text-muted">(@(doc.FileSize / 1024) KB)</span>
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-muted">No documents uploaded.</p>
+                                    }
+                                </div>
+                            </td>
                         </tr>
                     }
                 </tbody>
