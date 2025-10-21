@@ -1,0 +1,50 @@
+﻿@model Contract_Monthly_Claim_System.Models.Claim
+@{
+    ViewData["Title"] = "Claim Details";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-primary text-white">
+        <h4> Details - #@Model.Id</h4>
+    </div>
+    <div class="card-body">
+        <p><strong>Lecturer:</strong> @Model.LecturerName</p>
+        <p><strong>Month:</strong> @Model.MonthYear.ToString("MMM yyyy")</p>
+        <p><strong>Hours:</strong> @Model.Hours</p>
+        <p><strong>Rate:</strong> R @Model.Rate</p>
+        <p><strong>Total:</strong> R @(Model.Hours* Model.Rate)</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+        <p><strong>Submitted:</strong> @Model.SubmitDate.ToString("dd MMM yyyy HH:mm")</p>
+        <p><strong>Notes:</strong> @Model.AdditionalNotes</p>
+
+        <h5 class="mt-4">📎 Documents</h5>
+        @if (Model.Documents != null && Model.Documents.Any())
+        {
+            <ul>
+                @foreach (var doc in Model.Documents)
+                {
+                    <li>@doc.FileName (@doc.FileSize bytes)</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No documents uploaded.</p>
+        }
+
+        <h5 class="mt-4">🧾 Approvals</h5>
+        @if (Model.Approvals != null && Model.Approvals.Any())
+        {
+            <ul>
+                @foreach (var approval in Model.Approvals)
+                {
+                    <li>@approval.Decision by Approver #@approval.ApproverId on @approval.DecisionDate.ToString("dd MMM yyyy")</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No approval history yet.</p>
+        }
+    </div>
+</div>

@@ -92,7 +92,7 @@
                     {
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Coordinator")">🏠Coordinator Dashboard</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")">⏳Pending Claims</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Verified", "Coordinator")">✅Verified Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ClaimDetails", "Coordinator", new { id = 5 })">📄 Claim Details</a></li>
                     }
                     else if (role == "👥Manager")
                     {

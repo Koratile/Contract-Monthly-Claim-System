@@ -102,6 +102,17 @@ namespace Contract_Monthly_Claim_System.Controllers
             TempData["SuccessMessage"] = $"Claim #{claimId} has been rejected.";
             return RedirectToAction("Pending");
         }
+
+        public async Task<IActionResult> Approved()
+        {
+            var approvedClaims = await _context.Claims
+                .Include(c => c.Documents)
+                .Where(c => c.Status == ClaimStatus.Approved)
+                .OrderByDescending(c => c.SubmitDate)
+                .ToListAsync();
+
+            return View(approvedClaims);
+        }
     }
 }
 

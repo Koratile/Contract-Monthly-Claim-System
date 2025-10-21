@@ -1,19 +1,19 @@
 ﻿@{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = "Manager Dashboard";
 }
 <div class="row">
     <div class="col-md-6">
         <div class="card p-3">
             <h5>⏳Pending Approvals</h5>
             <p class="text-muted">Claims awaiting review</p>
-            <a href="@Url.Action("Pending")" class="btn btn-primary">Open</a>
+            <a href="@Url.Action("Pending", "Manager")">Manager Pending</a>
         </div>
     </div>
     <div class="col-md-6">
         <div class="card p-3">
             <h5>✅Approved Claims</h5>
             <p class="text-muted">Claims that have been approved</p>
-            <a href="@Url.Action("Approved")" class="btn btn-primary">Open</a>
+            <a href="@Url.Action("Approved", "Manager")" class="btn btn-primary">Open</a>
         </div>
     </div>
 </div>
