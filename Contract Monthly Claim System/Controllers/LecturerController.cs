@@ -13,13 +13,15 @@ namespace Contract_Monthly_Claim_System.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IWebHostEnvironment _environment;
         private readonly IHubContext<ClaimHub> _hubContext;
+        private readonly IFileEncryptionService _encryptionService;
 
         // Constructor injection for database context, hosting environment, and SignalR hub
-        public LecturerController(ApplicationDbContext context, IWebHostEnvironment environment, IHubContext<ClaimHub> hubContext)
+        public LecturerController(ApplicationDbContext context, IWebHostEnvironment environment, IHubContext<ClaimHub> hubContext, IFileEncryptionService encryptionService)
         {
             _context = context;
             _environment = environment;
             _hubContext = hubContext;
+            _encryptionService = encryptionService;
         }
 
         // Dashboard for lecturer 
@@ -92,7 +94,7 @@ namespace Contract_Monthly_Claim_System.Controllers
         // POST: Handle single document upload with validation
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult UploadDocuments(IFormFile file)
+        public async Task<IActionResult> UploadDocuments(IFormFile file)
         {
             if (file == null || file.Length == 0)
             {
@@ -100,17 +102,15 @@ namespace Contract_Monthly_Claim_System.Controllers
                 return View();
             }
 
-            // Validate file extension
-            var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx", ".jpg", ".jpeg", ".png" };
+            var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx" };
             var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
 
             if (!allowedExtensions.Contains(fileExtension))
             {
-                TempData["ErrorMessage"] = "Invalid file type. Please upload PDF, Word, Excel, or image files.";
+                TempData["ErrorMessage"] = "Invalid file type. Only PDF, Word, and Excel files are allowed.";
                 return View();
             }
 
-            // Validate file size (max 5MB)
             if (file.Length > 5 * 1024 * 1024)
             {
                 TempData["ErrorMessage"] = "File size exceeds 5MB limit.";
@@ -119,8 +119,19 @@ namespace Contract_Monthly_Claim_System.Controllers
 
             try
             {
-                // Placeholder: In production, associate file with a specific claim
-                TempData["SuccessMessage"] = $"File '{file.FileName}' uploaded successfully!";
+                var uploadsPath = Path.Combine(_environment.WebRootPath, "uploads", "single");
+                Directory.CreateDirectory(uploadsPath);
+
+                var encryptedFileName = Guid.NewGuid().ToString() + fileExtension;
+                var encryptedPath = Path.Combine(uploadsPath, encryptedFileName);
+
+                using var reader = new StreamReader(file.OpenReadStream());
+                var content = await reader.ReadToEndAsync();
+                var encryptedContent = _encryptionService.Encrypt(content);
+
+                await System.IO.File.WriteAllTextAsync(encryptedPath, encryptedContent);
+
+                TempData["SuccessMessage"] = $"File '{file.FileName}' uploaded and encrypted successfully!";
                 return RedirectToAction("Dashboard");
             }
             catch (Exception ex)
@@ -130,6 +141,7 @@ namespace Contract_Monthly_Claim_System.Controllers
                 return View();
             }
         }
+
 
         public async Task<IActionResult> TrackStatus()
         {
@@ -153,45 +165,40 @@ namespace Contract_Monthly_Claim_System.Controllers
 
             foreach (var file in files)
             {
-                if (file.Length > 0)
+                if (file.Length == 0) continue;
+
+                var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx" };
+                var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+                if (!allowedExtensions.Contains(fileExtension)) continue;
+                if (file.Length > 5 * 1024 * 1024) continue;
+
+                var originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
+                var encryptedFileName = Guid.NewGuid().ToString() + fileExtension;
+                var encryptedPath = Path.Combine(uploadsPath, encryptedFileName);
+
+                using var reader = new StreamReader(file.OpenReadStream());
+                var content = await reader.ReadToEndAsync();
+                var encryptedContent = _encryptionService.Encrypt(content);
+
+                await System.IO.File.WriteAllTextAsync(encryptedPath, encryptedContent);
+
+                var document = new Document
                 {
-                    var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx", ".jpg", ".jpeg", ".png" };
-                    var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
+                    ClaimId = claimId,
+                    FileName = originalFileName + fileExtension,
+                    StoragePath = Path.Combine("uploads", claimId.ToString(), encryptedFileName).Replace('\\', '/'),
+                    FileSize = file.Length,
+                    ContentType = file.ContentType,
+                    UploadDate = DateTime.Now
+                };
 
-                    // Skip invalid file types
-                    if (!allowedExtensions.Contains(fileExtension))
-                        continue;
-
-                    // Skip oversized files
-                    if (file.Length > 5 * 1024 * 1024)
-                        continue;
-
-                    // Generate unique filename and save to disk
-                    var fileName = Guid.NewGuid().ToString() + fileExtension;
-                    var filePath = Path.Combine(uploadsPath, fileName);
-
-                    using (var stream = new FileStream(filePath, FileMode.Create))
-                    {
-                        await file.CopyToAsync(stream);
-                    }
-
-                    // Create document record and save to database
-                    var document = new Document
-                    {
-                        ClaimId = claimId,
-                        FileName = file.FileName,
-                        StoragePath = Path.Combine("uploads", claimId.ToString(), fileName).Replace('\\', '/'),
-                        FileSize = file.Length,
-                        ContentType = file.ContentType,
-                        UploadDate = DateTime.Now
-                    };
-
-                    _context.Documents.Add(document);
-                }
+                _context.Documents.Add(document);
             }
 
             await _context.SaveChangesAsync();
         }
+
 
         public async Task<IActionResult> History()
         {

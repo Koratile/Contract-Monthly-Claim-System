@@ -43,6 +43,11 @@ namespace Contract_Monthly_Claim_System
             // SignalR for real-time updates
             builder.Services.AddSignalR();
 
+            //Services 
+            builder.Services.AddScoped<IClaimService, ClaimService>();
+            builder.Services.AddScoped<IFileEncryptionService, FileEncryptionService>();
+
+
             // Allow views to access HttpContext (for session in _Layout)
             builder.Services.AddHttpContextAccessor();
 
