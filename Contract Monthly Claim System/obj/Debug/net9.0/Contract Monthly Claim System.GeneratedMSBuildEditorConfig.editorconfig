@@ -32,12 +32,16 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQXBwcm92ZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/lab_services_student/Documents/GitHub/prog6212-part1-MachogaKhumo/Contract Monthly Claim System/Views/Admin/CoordinatorPending.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ29vcmRpbmF0b3JQZW5kaW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/lab_services_student/Documents/GitHub/prog6212-part1-MachogaKhumo/Contract Monthly Claim System/Views/Admin/Dashboard.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/lab_services_student/Documents/GitHub/prog6212-part1-MachogaKhumo/Contract Monthly Claim System/Views/Admin/Pending.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUGVuZGluZy5jc2h0bWw=
+[C:/Users/lab_services_student/Documents/GitHub/prog6212-part1-MachogaKhumo/Contract Monthly Claim System/Views/Admin/ManagerPending.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cTWFuYWdlclBlbmRpbmcuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/lab_services_student/Documents/GitHub/prog6212-part1-MachogaKhumo/Contract Monthly Claim System/Views/Home/Dashboard.cshtml]

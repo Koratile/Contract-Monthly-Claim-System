@@ -1,0 +1,77 @@
+﻿@model List<PendingClaimViewModel>
+@{
+    ViewData["Title"] = "Manager - Final Approval";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-info text-white py-3">
+        <h4 class="mb-0">💼 Academic Manager - Final Approval</h4>
+        <p class="mb-0 mt-1">Final approval for claims verified by Programme Coordinators</p>
+    </div>
+    <div class="card-body p-4">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover table-striped align-middle">
+                    <thead class="table-info">
+                        <tr>
+                            <th>Lecturer</th>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Rate</th>
+                            <th>Total</th>
+                            <th>Submitted</th>
+                            <th>Documents</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model)
+                        {
+                            <tr>
+                                <td>@claim.LecturerName</td>
+                                <td>@claim.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@claim.Hours</td>
+                                <td>R @claim.Rate</td>
+                                <td class="fw-bold text-success">R @claim.TotalAmount</td>
+                                <td>@claim.SubmitDate.ToString("dd MMM yyyy HH:mm")</td>
+                                <td>
+                                    @if (claim.HasDocuments)
+                                    {
+                                        <span class="badge bg-success">📎 @claim.DocumentCount</span>
+                                        <a href="@Url.Action("ClaimDetails", "Manager", new { id = claim.ClaimId })" class="btn btn-sm btn-outline-info ms-1">👁️ View</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">📄 No files</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">✅ Verified by Coordinator</span>
+                                </td>
+                                <td>
+                                    <form method="post" asp-action="ApproveClaim" class="d-inline">
+                                        <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                        <button type="submit" class="btn btn-success btn-sm mb-1">✅ Final Approve</button>
+                                    </form>
+                                    <form method="post" asp-action="RejectClaim" class="d-inline">
+                                        <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Reject this verified claim?')">❌ Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5 class="text-success">All claims processed! 🎉</h5>
+                <p class="text-muted">No claims are currently awaiting final approval.</p>
+            </div>
+        }
+    </div>
+</div>

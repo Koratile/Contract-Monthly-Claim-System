@@ -1,0 +1,79 @@
+﻿@model List<Contract_Monthly_Claim_System.Models.ViewModel.PendingClaimViewModel>
+
+@{
+    ViewData["Title"] = "Coordinator - Pending Approvals";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header text-dark py-3" style="background-color: #bfd7ed;">
+        <h5>Programme Coordinator - Claim Verification</h5>
+    </div>
+
+    <div class="card-body">
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Lecturer</th>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Rate</th>
+                            <th>Amount</th>
+                            <th>Submitted</th>
+                            <th>Documents</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model)
+                        {
+                            <tr>
+                                <td>@claim.LecturerName</td>
+                                <td>@claim.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@claim.Hours</td>
+                                <td>R @claim.Rate</td>
+                                <td class="fw-bold text-success">R @claim.TotalAmount</td>
+                                <td>@claim.SubmitDate.ToString("dd MMM yyyy HH:mm")</td>
+                                <td>
+                                    @if (claim.HasDocuments)
+                                    {
+                                        <span class="badge bg-success">📎 @claim.DocumentCount</span>
+                                        <a href="@Url.Action("ClaimDetails", "Coordinator", new { id = claim.ClaimId })"
+                                           class="btn btn-sm btn-outline-info ms-1">👁️ View</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">📄 No files</span>
+                                    }
+                                </td>
+                                <td>
+                                    <form method="post" asp-action="VerifyClaim" class="d-inline">
+                                        <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                        <button type="submit" class="btn btn-success btn-sm mb-1">✅ Verify</button>
+                                    </form>
+
+                                    <form method="post" asp-action="RejectClaim" class="d-inline">
+                                        <input type="hidden" name="claimId" value="@claim.ClaimId" />
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Reject this claim?')">
+                                            ❌ Reject
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5 class="text-success">All caught up!</h5>
+                <p class="text-muted">No pending claims require verification.</p>
+            </div>
+        }
+    </div>
+</div>
