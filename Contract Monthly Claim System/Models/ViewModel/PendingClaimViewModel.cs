@@ -11,5 +11,7 @@
         public DateTime SubmitDate { get; set; }
         public string? AdditionalNotes { get; set; }
         public bool HasDocuments { get; set; }
+        public int DocumentCount { get; set; }
+        public ClaimStatus Status { get; set; }
     }
 }
