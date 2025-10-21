@@ -1,4 +1,5 @@
 using Contract_Monthly_Claim_System.Models.ViewModel;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Contract_Monthly_Claim_System.Controllers
@@ -27,8 +28,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             }
 
             // validate credentials; here we store session values for demo
-            HttpContext.Session.SetString("Role", model.Role.ToString());
-            HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]);
+            HttpContext.Session.SetString("Role", model.Role.ToString()); // or use a static name like "Lecturer1"
+            //HttpContext.Session.SetString("UserName", model.Email.Split('@')[0]);
 
             return RedirectToAction("Dashboard");
         }

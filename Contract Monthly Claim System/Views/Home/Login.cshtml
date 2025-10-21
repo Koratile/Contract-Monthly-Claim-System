@@ -7,6 +7,7 @@
         <div class="card p-3">
             <h4 class="mb-3">🔑Login (Demo)</h4>
             <form asp-action="Login" method="post">
+                @*
                 <div class="mb-3">
                     <label asp-for="Email"></label>
                     <input asp-for="Email" class="form-control" placeholder="email@example.com" />
@@ -17,6 +18,7 @@
                     <input asp-for="Password" type="password" class="form-control" />
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
+                *@
                 <div class="mb-3">
                     <label asp-for="Role"></label>
                     <select asp-for="Role" class="form-select">
