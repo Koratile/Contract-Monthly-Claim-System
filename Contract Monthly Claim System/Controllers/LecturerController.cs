@@ -145,14 +145,12 @@ namespace Contract_Monthly_Claim_System.Controllers
 
         public async Task<IActionResult> TrackStatus()
         {
-            var lecturerName = HttpContext.Session.GetString("UserName") ?? "Unknown Lecturer";
-
+            
             // Retrieve all claims for lecturer with document info
             var claims = await _context.Claims
-                .Include(c => c.Documents)
-                .Where(c => c.LecturerName == lecturerName)
-                .OrderByDescending(c => c.SubmitDate)
-                .ToListAsync();
+            .Include(c => c.Documents)
+            .OrderByDescending(c => c.SubmitDate)
+            .ToListAsync();
 
             return View(claims);
         }
@@ -202,12 +200,10 @@ namespace Contract_Monthly_Claim_System.Controllers
 
         public async Task<IActionResult> History()
         {
-            var lecturerName = HttpContext.Session.GetString("UserName") ?? "Unknown Lecturer";
             var claims = await _context.Claims
-                .Include(c => c.Documents)
-                .Where(c => c.LecturerName == lecturerName)
-                .OrderByDescending(c => c.SubmitDate)
-                .ToListAsync();
+        .Include(c => c.Documents)
+        .OrderByDescending(c => c.SubmitDate)
+        .ToListAsync();
 
             return View(claims);
         }
