@@ -24,6 +24,7 @@ namespace Contract_Monthly_Claim_System.Controllers
             return View();
         }
 
+        // View claims verified by Coordinator
         public async Task<IActionResult> Pending()
         {
             var pendingClaims = await _context.Claims
@@ -49,6 +50,7 @@ namespace Contract_Monthly_Claim_System.Controllers
             return View(viewModel);
         }
 
+        // Approve only verified claims
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ApproveClaim(int claimId)
@@ -56,7 +58,7 @@ namespace Contract_Monthly_Claim_System.Controllers
             var claim = await _context.Claims.Include(c => c.Documents).FirstOrDefaultAsync(c => c.Id == claimId);
             if (claim == null || claim.Status != ClaimStatus.Pending)
             {
-                TempData["ErrorMessage"] = "Invalid claim.";
+                TempData["ErrorMessage"] = "Only verified claims can be approved.";
                 return RedirectToAction("Pending");
             }
 
@@ -67,7 +69,7 @@ namespace Contract_Monthly_Claim_System.Controllers
                 ClaimId = claimId,
                 ApproverId = 2,
                 Decision = ApprovalDecision.Approved,
-                Comments = "Approved by Manager",
+                Comments = "Approved by Academic Manager",
                 DecisionDate = DateTime.Now
             });
 
@@ -76,11 +78,12 @@ namespace Contract_Monthly_Claim_System.Controllers
             return RedirectToAction("Pending");
         }
 
+        // Reject any claim regardless of status
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RejectClaim(int claimId)
         {
-            var claim = await _context.Claims.FindAsync(claimId);
+            var claim = await _context.Claims.Include(c => c.Documents).FirstOrDefaultAsync(c => c.Id == claimId);
             if (claim == null)
             {
                 TempData["ErrorMessage"] = "Claim not found.";
@@ -94,7 +97,7 @@ namespace Contract_Monthly_Claim_System.Controllers
                 ClaimId = claimId,
                 ApproverId = 2,
                 Decision = ApprovalDecision.Rejected,
-                Comments = "Claim approved by academic manager - payment authorized ",
+                Comments = "Rejected by Academic Manager",
                 DecisionDate = DateTime.Now
             });
 
@@ -103,16 +106,33 @@ namespace Contract_Monthly_Claim_System.Controllers
             return RedirectToAction("Pending");
         }
 
+        // View all approved claims with approval details
         public async Task<IActionResult> Approved()
         {
             var approvedClaims = await _context.Claims
                 .Include(c => c.Documents)
+                .Include(c => c.Approvals) // Required for Razor view
                 .Where(c => c.Status == ClaimStatus.Approved)
                 .OrderByDescending(c => c.SubmitDate)
                 .ToListAsync();
 
             return View(approvedClaims);
         }
+
+        // Optional: View full claim details
+        public async Task<IActionResult> ClaimDetails(int id)
+        {
+            var claim = await _context.Claims
+                .Include(c => c.Documents)
+                .Include(c => c.Approvals)
+                .FirstOrDefaultAsync(c => c.Id == id);
+
+            if (claim == null)
+            {
+                return NotFound();
+            }
+
+            return View(claim);
+        }
     }
 }
-

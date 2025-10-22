@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35707.178 d17.12
+VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Contract Monthly Claim System", "Contract Monthly Claim System\Contract Monthly Claim System.csproj", "{31822FB5-1E90-408B-8290-DF3BD10F416E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CMCSTest", "CMCSTest\CMCSTest.csproj", "{B51474AC-045D-4ACB-9938-F5D68DED1224}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,8 +17,15 @@ Global
 		{31822FB5-1E90-408B-8290-DF3BD10F416E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{31822FB5-1E90-408B-8290-DF3BD10F416E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{31822FB5-1E90-408B-8290-DF3BD10F416E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B51474AC-045D-4ACB-9938-F5D68DED1224}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B51474AC-045D-4ACB-9938-F5D68DED1224}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B51474AC-045D-4ACB-9938-F5D68DED1224}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B51474AC-045D-4ACB-9938-F5D68DED1224}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6F211AE3-4765-407A-AC49-0632C861E6D4}
 	EndGlobalSection
 EndGlobal

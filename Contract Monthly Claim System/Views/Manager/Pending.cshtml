@@ -1,16 +1,22 @@
 ﻿@model List<PendingClaimViewModel>
+
 @{
     ViewData["Title"] = "Manager - Final Approval";
 }
 
+<!-- Card container for Manager approval dashboard -->
 <div class="card shadow-sm border-0">
+    <!-- Header section -->
     <div class="card-header text-dark py-3" style="background-color: #bfd7ed;">
         <h4 class="mb-0">Final Approval</h4>
         <p class="mb-0 mt-1">Approve or reject claims verified by Programme Coordinator</p>
     </div>
+
+    <!-- Body section -->
     <div class="card-body p-4">
         @if (Model.Any())
         {
+            <!-- Table of pending claims -->
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead class="table-info">
@@ -36,6 +42,8 @@
                                 <td>R @claim.Rate</td>
                                 <td class="fw-bold text-success">R @claim.TotalAmount</td>
                                 <td>@claim.SubmitDate.ToString("dd MMM yyyy HH:mm")</td>
+
+                                <!-- Document status -->
                                 <td>
                                     @if (claim.HasDocuments)
                                     {
@@ -47,14 +55,19 @@
                                         <span class="badge bg-secondary">No files</span>
                                     }
                                 </td>
+
+                                <!-- Claim status -->
                                 <td>
                                     <span class="badge bg-warning text-dark">Verified</span>
                                 </td>
+
+                                <!-- Approve / Reject buttons -->
                                 <td>
                                     <form method="post" asp-action="ApproveClaim" class="d-inline">
                                         <input type="hidden" name="claimId" value="@claim.ClaimId" />
                                         <button type="submit" class="btn btn-success btn-sm mb-1">✅ Approve</button>
                                     </form>
+
                                     <form method="post" asp-action="RejectClaim" class="d-inline">
                                         <input type="hidden" name="claimId" value="@claim.ClaimId" />
                                         <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Reject this claim?')">❌ Reject</button>
@@ -65,12 +78,14 @@
                     </tbody>
                 </table>
             </div>
+
         }
         else
         {
+            <!-- Fallback message if no claims -->
             <div class="text-center py-5">
                 <h5 class="text-muted">No claims awaiting final approval</h5>
             </div>
         }
-    </div>
-</div>
+    </div> 
+</div> 

@@ -4,6 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Contract_Monthly_Claim_System.Hubs;
 using Microsoft.EntityFrameworkCore;
+using Contract_Monthly_Claim_System.Services;
+
 
 namespace Contract_Monthly_Claim_System
 {

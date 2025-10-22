@@ -1,48 +1,51 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 
-public class FileEncryptionService : IFileEncryptionService
+namespace Contract_Monthly_Claim_System.Services
 {
-    private readonly byte[] _key;
-    private readonly byte[] _iv;
-
-    public FileEncryptionService()
+    public class FileEncryptionService : IFileEncryptionService
     {
-        // For demo purposes — use a secure key/IV in production
-        _key = Encoding.UTF8.GetBytes("KhumoSecureKey123"); // 16 bytes for AES-128
-        _iv = Encoding.UTF8.GetBytes("KhumoInitVector12");  // 16 bytes for AES
-    }
+        private readonly byte[] _key;
+        private readonly byte[] _iv;
 
-    public string Encrypt(string plainText)
-    {
-        using var aes = Aes.Create();
-        aes.Key = _key;
-        aes.IV = _iv;
+        public FileEncryptionService()
+        {
+            // For demo purposes — use a secure key/IV in production
+            _key = Encoding.UTF8.GetBytes("KhumoSecureKey123"); // 16 bytes for AES-128
+            _iv = Encoding.UTF8.GetBytes("KhumoInitVector12");  // 16 bytes for AES
+        }
 
-        var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
-        var plainBytes = Encoding.UTF8.GetBytes(plainText);
+        public string Encrypt(string plainText)
+        {
+            using var aes = Aes.Create();
+            aes.Key = _key;
+            aes.IV = _iv;
 
-        using var ms = new MemoryStream();
-        using var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write);
-        cs.Write(plainBytes, 0, plainBytes.Length);
-        cs.FlushFinalBlock();
+            var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            var plainBytes = Encoding.UTF8.GetBytes(plainText);
 
-        return Convert.ToBase64String(ms.ToArray());
-    }
+            using var ms = new MemoryStream();
+            using var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write);
+            cs.Write(plainBytes, 0, plainBytes.Length);
+            cs.FlushFinalBlock();
 
-    public string Decrypt(string cipherText)
-    {
-        using var aes = Aes.Create();
-        aes.Key = _key;
-        aes.IV = _iv;
+            return Convert.ToBase64String(ms.ToArray());
+        }
 
-        var decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
-        var cipherBytes = Convert.FromBase64String(cipherText);
+        public string Decrypt(string cipherText)
+        {
+            using var aes = Aes.Create();
+            aes.Key = _key;
+            aes.IV = _iv;
 
-        using var ms = new MemoryStream(cipherBytes);
-        using var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read);
-        using var reader = new StreamReader(cs);
+            var decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+            var cipherBytes = Convert.FromBase64String(cipherText);
 
-        return reader.ReadToEnd();
+            using var ms = new MemoryStream(cipherBytes);
+            using var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read);
+            using var reader = new StreamReader(cs);
+
+            return reader.ReadToEnd();
+        }
     }
 }

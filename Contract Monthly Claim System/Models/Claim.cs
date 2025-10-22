@@ -23,7 +23,7 @@ namespace Contract_Monthly_Claim_System.Models
         [Required]
         public decimal Rate { get; set; } = 250m;
 
-        public ClaimStatus Status { get; set; } = ClaimStatus.Pending;
+        public ClaimStatus Status { get; set; } = ClaimStatus.Submitted;
         public DateTime SubmitDate { get; set; } = DateTime.Now;
 
 
