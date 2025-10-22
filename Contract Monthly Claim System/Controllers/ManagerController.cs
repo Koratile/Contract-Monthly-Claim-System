@@ -55,7 +55,10 @@ namespace Contract_Monthly_Claim_System.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ApproveClaim(int claimId)
         {
-            var claim = await _context.Claims.Include(c => c.Documents).FirstOrDefaultAsync(c => c.Id == claimId);
+            var claim = await _context.Claims
+                .Include(c => c.Documents)
+                .FirstOrDefaultAsync(c => c.Id == claimId);
+
             if (claim == null || claim.Status != ClaimStatus.Pending)
             {
                 TempData["ErrorMessage"] = "Only verified claims can be approved.";
@@ -63,7 +66,10 @@ namespace Contract_Monthly_Claim_System.Controllers
             }
 
             claim.Status = ClaimStatus.Approved;
+            claim.ApprovedDate = DateTime.Now; // ✅ This line ensures the Razor view can display approval date
+
             _context.Claims.Update(claim);
+
             _context.Approvals.Add(new Approval
             {
                 ClaimId = claimId,
@@ -74,9 +80,11 @@ namespace Contract_Monthly_Claim_System.Controllers
             });
 
             await _context.SaveChangesAsync();
+
             TempData["SuccessMessage"] = $"Claim #{claimId} approved.";
             return RedirectToAction("Pending");
         }
+
 
         // Reject any claim regardless of status
         [HttpPost]

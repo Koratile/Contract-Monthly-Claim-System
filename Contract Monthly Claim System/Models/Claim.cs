@@ -25,6 +25,8 @@ namespace Contract_Monthly_Claim_System.Models
 
         public ClaimStatus Status { get; set; } = ClaimStatus.Submitted;
         public DateTime SubmitDate { get; set; } = DateTime.Now;
+        public DateTime? ApprovedDate { get; set; }
+
 
 
         [StringLength(500)]

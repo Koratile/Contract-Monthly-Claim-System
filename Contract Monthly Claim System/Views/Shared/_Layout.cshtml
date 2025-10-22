@@ -88,16 +88,16 @@
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("History","Lecturer")">📂My Claims</a></li>
                     }
 
-                    else if (role == "👥Coordinator")
+                    else if (role == "Coordinator")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Coordinator")">🏠Coordinator Dashboard</a></li>
+                      
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")">⏳Pending Claims</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("ClaimDetails", "Coordinator", new { id = 5 })">📄 Claim Details</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅Approved Claims</a></li>
                     }
-                    else if (role == "👥Manager")
+                    else if (role == "Manager")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Manager")">🏠Manager Dashboard</a></li>
+                       
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Manager")">⏳Final Approval</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅Approved Claims</a></li>
                     }

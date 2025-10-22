@@ -16,10 +16,12 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCST
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\CMCSTest.runtimeconfig.json
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\CMCSTest.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\CMCSTest.pdb
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Castle.Core.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.Data.Sqlite.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.InMemory.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Sqlite.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
@@ -39,6 +41,7 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCST
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.TestPlatform.CrossPlatEngine.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.TestPlatform.Utilities.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.VisualStudio.TestPlatform.Common.dll
+C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Moq.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Newtonsoft.Json.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\SQLitePCLRaw.batteries_v2.dll
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\SQLitePCLRaw.core.dll
@@ -148,6 +151,3 @@ C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCST
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\obj\Debug\net9.0\CMCSTest.pdb
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\obj\Debug\net9.0\CMCSTest.genruntimeconfig.cache
 C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\obj\Debug\net9.0\ref\CMCSTest.dll
-C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Castle.Core.dll
-C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.InMemory.dll
-C:\Users\lab_services_student\Documents\GitHub\prog6212-part1-MachogaKhumo\CMCSTest\bin\Debug\net9.0\Moq.dll

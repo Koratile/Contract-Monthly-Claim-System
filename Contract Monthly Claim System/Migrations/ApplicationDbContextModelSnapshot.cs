@@ -53,6 +53,10 @@ namespace Contract_Monthly_Claim_System.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("AdditionalNotes")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ApprovedDate")
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("Hours")
