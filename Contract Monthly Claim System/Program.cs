@@ -58,7 +58,7 @@ namespace Contract_Monthly_Claim_System
             using (var scope = app.Services.CreateScope())
             {
                 var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-                db.Database.EnsureCreated();
+                db.Database.EnsureCreated(); //tables created based on models
             }
 
             // Configure the HTTP request pipeline.

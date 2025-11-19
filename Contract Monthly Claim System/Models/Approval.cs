@@ -4,6 +4,8 @@
     {
         public int Id { get; set; }
         public int ClaimId { get; set; }
+        // Navigation property back to Claim
+        public Claim Claim { get; set; } = null!;
         public int ApproverId { get; set; }
         public ApprovalDecision Decision { get; set; }
         public string Comments { get; set; } = string.Empty;
