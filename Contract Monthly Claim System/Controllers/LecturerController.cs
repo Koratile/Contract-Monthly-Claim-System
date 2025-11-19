@@ -45,21 +45,31 @@ namespace Contract_Monthly_Claim_System.Controllers
             {
                 try
                 {
-                    var lecturerName = HttpContext.Session.GetString("UserName") ?? "Unknown Lecturer";
+                    var userId = int.Parse(HttpContext.Session.GetString("UserId"));
+                    var user = await _context.Users.FindAsync(userId);
 
+                    // Validation: Max 180 hours per month
+                    if (model.HoursWorked > 180)
+                    {
+                        ModelState.AddModelError("HoursWorked", "Hours worked cannot exceed 180 hours per month.");
+                        return View(model);
+                    }
+
+                    // Create new claim entity - use User's hourly rate
                     var claim = new Claim
                     {
-                        LecturerName = lecturerName,
+                        UserId = userId,
                         MonthYear = model.MonthYear,
                         Hours = model.HoursWorked,
-                        Rate = model.HourlyRate,
+                        Rate = user?.HourlyRate ?? 250m, // Use HR-set rate from User table
                         Status = ClaimStatus.Submitted,
                         SubmitDate = DateTime.Now,
                         AdditionalNotes = model.AdditionalNotes
                     };
 
+                    // Save claim to database
                     _context.Claims.Add(claim);
-                    await _context.SaveChangesAsync(); // Save claim first to get ID
+                    await _context.SaveChangesAsync();
 
                     // Process uploaded documents if any
                     if (model.Documents != null && model.Documents.Any())
@@ -72,18 +82,14 @@ namespace Contract_Monthly_Claim_System.Controllers
                 }
                 catch (Exception ex)
                 {
-                    // Log the actual error for debugging
                     Console.WriteLine($"Error submitting claim: {ex.Message}");
-                    Console.WriteLine($"Stack trace: {ex.StackTrace}");
-
-                    // More user-friendly error message
-                    ModelState.AddModelError("", $"An error occurred while submitting your claim: {ex.Message}. Please try again.");
+                    ModelState.AddModelError("", "An error occurred while submitting your claim. Please try again.");
                 }
             }
 
-            // Return form with validation errors
             return View(model);
         }
+
 
         //GET : Display document upload form
         public IActionResult UploadDocuments()

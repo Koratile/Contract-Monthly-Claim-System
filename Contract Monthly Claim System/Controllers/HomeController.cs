@@ -44,11 +44,11 @@ namespace Contract_Monthly_Claim_System.Controllers
             if (user != null && BCrypt.Net.BCrypt.Verify(model.Password, user.PasswordHash))
             {
                 HttpContext.Session.SetString("UserId", user.Id.ToString());
-                HttpContext.Session.SetString("UserName", user.Name);
+                HttpContext.Session.SetString("UserName", user.FullName);
                 HttpContext.Session.SetString("Role", user.Role.ToString());
                 HttpContext.Session.SetString("UserEmail", user.Email);
 
-                TempData["SuccessMessage"] = $"Welcome back, {user.Name}!";
+                TempData["SuccessMessage"] = $"Welcome back, {user.FullName}!";
 
                 // Redirect based on role
                 return user.Role switch

@@ -9,15 +9,17 @@ namespace Contract_Monthly_Claim_System.Models
         public int UserId { get; set; }
         public User User { get; set; } = null!;
 
+        // Computed property for lecturer name
+        public string LecturerName => User?.FullName ?? "Unknown Lecturer";
+
         [Required]
-        [Display(Name = "Month/Year")]
-        [DataType(DataType.Date)]
         public DateTime MonthYear { get; set; }
 
         [Required]
         [Range(1, 180, ErrorMessage = "Hours must be between 1 and 180")]
         public decimal Hours { get; set; }
 
+        // Rate is stored in database (pulled from User.HourlyRate at insert)
         public decimal Rate { get; set; }
 
         public ClaimStatus Status { get; set; } = ClaimStatus.Submitted;
@@ -27,6 +29,7 @@ namespace Contract_Monthly_Claim_System.Models
         [StringLength(500)]
         public string? AdditionalNotes { get; set; }
 
+        // TotalAmount is computed in database, but we can also compute it here
         public decimal TotalAmount => Hours * Rate;
 
         // Navigation properties

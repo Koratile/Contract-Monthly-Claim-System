@@ -38,7 +38,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             var users = await _context.Users
                 .Where(u => u.Role != RoleType.HR) // Don't show HR users in list
                 .OrderBy(u => u.Role)
-                .ThenBy(u => u.Name)
+                .ThenBy(u => u.FirstName) // FIX: Use FirstName instead of Name
+                .ThenBy(u => u.LastName)  // FIX: Add LastName for proper sorting
                 .ToListAsync();
             return View(users);
         }
@@ -64,11 +65,12 @@ namespace Contract_Monthly_Claim_System.Controllers
 
                 var user = new User
                 {
-                    Name = model.Name,
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
                     Email = model.Email,
                     PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password),
                     Role = model.Role,
-                    HourlyRate = model.HourlyRate,
+                    HourlyRate = model.Role == RoleType.Lecturer ? model.HourlyRate : null,
                     IsActive = true,
                     CreatedDate = DateTime.Now
                 };
@@ -76,7 +78,7 @@ namespace Contract_Monthly_Claim_System.Controllers
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
 
-                TempData["SuccessMessage"] = $"User {model.Name} added successfully!";
+                TempData["SuccessMessage"] = $"User {model.FirstName} {model.LastName} added successfully!";
                 return RedirectToAction("ManageUsers");
             }
             return View(model);
@@ -91,7 +93,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             var model = new UserViewModel
             {
                 Id = user.Id,
-                Name = user.Name,
+                FirstName = user.FirstName,  // FIX: Use FirstName instead of Name
+                LastName = user.LastName,    // FIX: Add LastName
                 Email = user.Email,
                 Role = user.Role,
                 HourlyRate = user.HourlyRate
@@ -109,10 +112,11 @@ namespace Contract_Monthly_Claim_System.Controllers
                 var user = await _context.Users.FindAsync(model.Id);
                 if (user == null) return NotFound();
 
-                user.Name = model.Name;
+                user.FirstName = model.FirstName;
+                user.LastName = model.LastName;
                 user.Email = model.Email;
                 user.Role = model.Role;
-                user.HourlyRate = model.HourlyRate;
+                user.HourlyRate = model.Role == RoleType.Lecturer ? model.HourlyRate : null;
 
                 if (!string.IsNullOrEmpty(model.Password))
                 {
@@ -120,7 +124,7 @@ namespace Contract_Monthly_Claim_System.Controllers
                 }
 
                 await _context.SaveChangesAsync();
-                TempData["SuccessMessage"] = $"User {model.Name} updated successfully!";
+                TempData["SuccessMessage"] = $"User {model.FirstName} {model.LastName} updated successfully!";
                 return RedirectToAction("ManageUsers");
             }
             return View(model);
@@ -137,7 +141,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             user.IsActive = !user.IsActive;
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = $"User {user.Name} {(user.IsActive ? "activated" : "deactivated")} successfully!";
+            // FIX: Use FullName instead of Name
+            TempData["SuccessMessage"] = $"User {user.FullName} {(user.IsActive ? "activated" : "deactivated")} successfully!";
             return RedirectToAction("ManageUsers");
         }
 

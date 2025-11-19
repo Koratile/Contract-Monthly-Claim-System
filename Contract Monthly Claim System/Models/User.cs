@@ -2,13 +2,6 @@
 
 namespace Contract_Monthly_Claim_System.Models
 {
-    public enum RoleType
-    {
-        HR,
-        Lecturer,
-        Coordinator,
-        Manager
-    }
     public class User
     {
         public int Id { get; set; }
@@ -21,6 +14,7 @@ namespace Contract_Monthly_Claim_System.Models
         [Display(Name = "Last Name")]
         public string LastName { get; set; } = string.Empty;
 
+        // Computed property for full name
         public string FullName => $"{FirstName} {LastName}";
 
         [Required]
@@ -34,12 +28,20 @@ namespace Contract_Monthly_Claim_System.Models
         public RoleType Role { get; set; }
 
         [Range(0, 1000)]
-        public decimal? HourlyRate { get; set; }
+        public decimal? HourlyRate { get; set; } // Nullable to match database
 
         public bool IsActive { get; set; } = true;
         public DateTime CreatedDate { get; set; } = DateTime.Now;
 
         // Navigation properties
         public ICollection<Claim> Claims { get; set; } = new List<Claim>();
+    }
+
+    public enum RoleType
+    {
+        HR,
+        Lecturer,
+        Coordinator,
+        Manager
     }
 }
