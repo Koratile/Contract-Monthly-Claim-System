@@ -3,32 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\controllers\\coordinatorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\controllers\\coordinatorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\controllers\\lecturercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\controllers\\lecturercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\claim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\claim.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\controllers\\hrcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\approval.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\approval.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\viewmodel\\claimsubmissionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\viewmodel\\claimsubmissionviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\document.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\document.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\viewmodel\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\viewmodel\\userviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,30 +38,82 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "CoordinatorController.cs",
-              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\CoordinatorController.cs",
-              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\CoordinatorController.cs",
-              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\CoordinatorController.cs",
-              "RelativeToolTip": "Contract Monthly Claim System\\Controllers\\CoordinatorController.cs",
-              "ViewState": "AgIAAF4AAAAAAAAAAAAQwGAAAABKAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T09:32:21.789Z",
+              "WhenOpened": "2025-11-19T10:59:12.339Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Contract Monthly Claim System\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAUwEEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:55:55.411Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ClaimSubmissionViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\ClaimSubmissionViewModel.cs",
+              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\ViewModel\\ClaimSubmissionViewModel.cs",
+              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\ClaimSubmissionViewModel.cs",
+              "RelativeToolTip": "Contract Monthly Claim System\\Models\\ViewModel\\ClaimSubmissionViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:55:01.356Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UserViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
+              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
+              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
+              "RelativeToolTip": "Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:54:34.392Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HRController.cs",
+              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HRController.cs",
+              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\HRController.cs",
+              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HRController.cs",
+              "RelativeToolTip": "Contract Monthly Claim System\\Controllers\\HRController.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAADwvygAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-19T10:51:12.38Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "LecturerController.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\LecturerController.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\LecturerController.cs",
               "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\LecturerController.cs",
               "RelativeToolTip": "Contract Monthly Claim System\\Controllers\\LecturerController.cs",
-              "ViewState": "AgIAACoAAAAAAAAAAAAjwDMAAAAYAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-19T09:08:02.656Z",
               "EditorCaption": ""
@@ -69,66 +121,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Document.cs",
-              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Document.cs",
-              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\Document.cs",
-              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Document.cs",
-              "RelativeToolTip": "Contract Monthly Claim System\\Models\\Document.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T08:55:47.838Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Approval.cs",
-              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Approval.cs",
-              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\Approval.cs",
-              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Approval.cs",
-              "RelativeToolTip": "Contract Monthly Claim System\\Models\\Approval.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T08:52:35.792Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\ViewModel\\LoginViewModel.cs",
               "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\LoginViewModel.cs",
               "RelativeToolTip": "Contract Monthly Claim System\\Models\\ViewModel\\LoginViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAALAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAwAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-19T08:49:04.192Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Claim.cs",
-              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Claim.cs",
-              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\Claim.cs",
-              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Claim.cs",
-              "RelativeToolTip": "Contract Monthly Claim System\\Models\\Claim.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T08:24:22.102Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T08:22:07.816Z",
               "EditorCaption": ""
             }
           ]
