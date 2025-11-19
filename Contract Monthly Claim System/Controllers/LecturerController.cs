@@ -45,10 +45,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             {
                 try
                 {
-                    // Retrieve lecturer name from session
                     var lecturerName = HttpContext.Session.GetString("UserName") ?? "Unknown Lecturer";
 
-                    // Create new claim entity
                     var claim = new Claim
                     {
                         LecturerName = lecturerName,
@@ -60,9 +58,8 @@ namespace Contract_Monthly_Claim_System.Controllers
                         AdditionalNotes = model.AdditionalNotes
                     };
 
-                    // Save claim to database
                     _context.Claims.Add(claim);
-                    await _context.SaveChangesAsync();
+                    await _context.SaveChangesAsync(); // Save claim first to get ID
 
                     // Process uploaded documents if any
                     if (model.Documents != null && model.Documents.Any())
@@ -75,9 +72,12 @@ namespace Contract_Monthly_Claim_System.Controllers
                 }
                 catch (Exception ex)
                 {
-                    // Log error and show user-friendly message
+                    // Log the actual error for debugging
                     Console.WriteLine($"Error submitting claim: {ex.Message}");
-                    ModelState.AddModelError("", "An error occurred while submitting your claim. Please try again.");
+                    Console.WriteLine($"Stack trace: {ex.StackTrace}");
+
+                    // More user-friendly error message
+                    ModelState.AddModelError("", $"An error occurred while submitting your claim: {ex.Message}. Please try again.");
                 }
             }
 
@@ -165,33 +165,56 @@ namespace Contract_Monthly_Claim_System.Controllers
             {
                 if (file.Length == 0) continue;
 
-                var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx" };
+                // Fix file extension validation (lecturer feedback)
+                var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx", ".jpg", ".jpeg", ".png" };
                 var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
 
-                if (!allowedExtensions.Contains(fileExtension)) continue;
-                if (file.Length > 5 * 1024 * 1024) continue;
-
-                var originalFileName = Path.GetFileNameWithoutExtension(file.FileName);
-                var encryptedFileName = Guid.NewGuid().ToString() + fileExtension;
-                var encryptedPath = Path.Combine(uploadsPath, encryptedFileName);
-
-                using var reader = new StreamReader(file.OpenReadStream());
-                var content = await reader.ReadToEndAsync();
-                var encryptedContent = _encryptionService.Encrypt(content);
-
-                await System.IO.File.WriteAllTextAsync(encryptedPath, encryptedContent);
-
-                var document = new Document
+                if (!allowedExtensions.Contains(fileExtension))
                 {
-                    ClaimId = claimId,
-                    FileName = originalFileName + fileExtension,
-                    StoragePath = Path.Combine("uploads", claimId.ToString(), encryptedFileName).Replace('\\', '/'),
-                    FileSize = file.Length,
-                    ContentType = file.ContentType,
-                    UploadDate = DateTime.Now
-                };
+                    Console.WriteLine($"Skipping file with invalid extension: {fileExtension}");
+                    continue;
+                }
 
-                _context.Documents.Add(document);
+                if (file.Length > 5 * 1024 * 1024)
+                {
+                    Console.WriteLine($"Skipping file that exceeds size limit: {file.FileName}");
+                    continue;
+                }
+
+                try
+                {
+                    // Generate unique filename
+                    var encryptedFileName = Guid.NewGuid().ToString() + fileExtension;
+                    var encryptedPath = Path.Combine(uploadsPath, encryptedFileName);
+
+                    // Handle file as binary data instead of text
+                    using var stream = file.OpenReadStream();
+                    using var ms = new MemoryStream();
+                    await stream.CopyToAsync(ms);
+                    var fileBytes = ms.ToArray();
+
+                    // Encrypt and save
+                    var encryptedBytes = _encryptionService.EncryptBinary(fileBytes);
+                    await System.IO.File.WriteAllBytesAsync(encryptedPath, encryptedBytes);
+
+                    // Save document record to database
+                    var document = new Document
+                    {
+                        ClaimId = claimId,
+                        FileName = Path.GetFileName(file.FileName), // Keep original filename
+                        StoragePath = Path.Combine("uploads", claimId.ToString(), encryptedFileName).Replace('\\', '/'),
+                        FileSize = file.Length,
+                        ContentType = file.ContentType,
+                        UploadDate = DateTime.Now
+                    };
+
+                    _context.Documents.Add(document);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error processing file {file.FileName}: {ex.Message}");
+                    // Continue with other files instead of failing completely
+                }
             }
 
             await _context.SaveChangesAsync();

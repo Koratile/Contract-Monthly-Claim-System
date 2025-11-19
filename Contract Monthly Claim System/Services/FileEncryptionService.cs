@@ -10,9 +10,9 @@ namespace Contract_Monthly_Claim_System.Services
 
         public FileEncryptionService()
         {
-            // For demo purposes — use a secure key/IV in production
-            _key = Encoding.UTF8.GetBytes("KhumoSecureKey123"); // 16 bytes for AES-128
-            _iv = Encoding.UTF8.GetBytes("KhumoInitVector12");  // 16 bytes for AES
+            // Use proper 16-byte keys for AES-128
+            _key = Encoding.UTF8.GetBytes("KhumoSecureKey12"); // Exactly 16 bytes
+            _iv = Encoding.UTF8.GetBytes("KhumoInitVector12"); // Exactly 16 bytes
         }
 
         public string Encrypt(string plainText)
@@ -25,10 +25,11 @@ namespace Contract_Monthly_Claim_System.Services
             var plainBytes = Encoding.UTF8.GetBytes(plainText);
 
             using var ms = new MemoryStream();
-            using var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write);
-            cs.Write(plainBytes, 0, plainBytes.Length);
-            cs.FlushFinalBlock();
-
+            using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+            {
+                cs.Write(plainBytes, 0, plainBytes.Length);
+                cs.FlushFinalBlock();
+            }
             return Convert.ToBase64String(ms.ToArray());
         }
 
@@ -44,8 +45,24 @@ namespace Contract_Monthly_Claim_System.Services
             using var ms = new MemoryStream(cipherBytes);
             using var cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read);
             using var reader = new StreamReader(cs);
-
             return reader.ReadToEnd();
+        }
+
+        // Add missing method implementation (lecturer feedback)
+        public byte[] EncryptBinary(byte[] data)
+        {
+            using var aes = Aes.Create();
+            aes.Key = _key;
+            aes.IV = _iv;
+
+            using var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
+            using var ms = new MemoryStream();
+            using (var cs = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+            {
+                cs.Write(data, 0, data.Length);
+                cs.FlushFinalBlock();
+            }
+            return ms.ToArray();
         }
     }
 }

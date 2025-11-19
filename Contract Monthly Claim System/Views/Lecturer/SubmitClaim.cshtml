@@ -13,6 +13,19 @@
 
     <div class="card-body p-4">
         <form asp-action="SubmitClaim" method="post" enctype="multipart/form-data" id="claimForm" novalidate>
+            <!-- ADD ERROR DISPLAY HERE (lecturer feedback) -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger">
+                    <h5>Errors:</h5>
+                    <ul>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    </ul>
+                </div>
+            }
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label asp-for="MonthYear" class="form-label fw-semibold text-dark"></label>
