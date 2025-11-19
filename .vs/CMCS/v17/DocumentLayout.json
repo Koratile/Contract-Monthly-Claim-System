@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -63,10 +67,6 @@
       "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\controllers\\managercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|c:\\users\\lab_services_student\\documents\\github\\prog6212-part1-machogakhumo\\contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{31822FB5-1E90-408B-8290-DF3BD10F416E}|Contract Monthly Claim System\\Contract Monthly Claim System.csproj|solutionrelative:contract monthly claim system\\models\\viewmodel\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -78,11 +78,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\Home\\Index.cshtml",
@@ -91,12 +91,11 @@
               "ViewState": "AgIAAF4AAAAAAAAAAADwv7MAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-11-19T17:54:18.611Z",
-              "IsPinned": true,
-              "EditorCaption": ""
+              "IsPinned": true
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\Home\\Login.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\Home\\Login.cshtml",
@@ -104,12 +103,11 @@
               "RelativeToolTip": "Contract Monthly Claim System\\Views\\Home\\Login.cshtml",
               "ViewState": "AgIAABIAAAAAAAAAAAAkwCYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T17:51:58.813Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-19T17:51:58.813Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\Home\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\Home\\Dashboard.cshtml",
@@ -117,12 +115,11 @@
               "RelativeToolTip": "Contract Monthly Claim System\\Views\\Home\\Dashboard.cshtml",
               "ViewState": "AgIAAEEAAAAAAAAAAAAYwE0AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T17:50:39.845Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-19T17:50:39.845Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "ClaimModelTests.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\CMCSTest\\ClaimModelTests.cs",
               "RelativeDocumentMoniker": "CMCSTest\\ClaimModelTests.cs",
@@ -130,12 +127,11 @@
               "RelativeToolTip": "CMCSTest\\ClaimModelTests.cs",
               "ViewState": "AgIAACQAAAAAAAAAAAAowCoAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T17:44:12.391Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-19T17:44:12.391Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ClaimServiceTests.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\CMCSTest\\ClaimServiceTests.cs",
               "RelativeDocumentMoniker": "CMCSTest\\ClaimServiceTests.cs",
@@ -147,7 +143,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "Claim.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\Claim.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\Claim.cs",
@@ -159,7 +155,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\User.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\User.cs",
@@ -171,7 +167,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\Shared\\_Layout.cshtml",
@@ -179,12 +175,11 @@
               "RelativeToolTip": "Contract Monthly Claim System\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAFAAAAAAAAAAAADwv1UAAABlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-11-19T11:26:24.018Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-11-19T11:26:24.018Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "Reports.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\HR\\Reports.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\HR\\Reports.cshtml",
@@ -196,7 +191,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "EditUser.cshtml",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Views\\HR\\EditUser.cshtml",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Views\\HR\\EditUser.cshtml",
@@ -208,7 +203,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "ManagerController.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\ManagerController.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\ManagerController.cs",
@@ -220,19 +215,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 0,
               "Title": "ApplicationDbContext.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
               "ToolTip": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
               "RelativeToolTip": "Contract Monthly Claim System\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACsAAAAAAAAAAAAowDYAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-19T10:59:12.339Z"
+              "WhenOpened": "2025-11-19T10:59:12.339Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\HomeController.cs",
@@ -244,7 +240,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "UserViewModel.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Models\\ViewModel\\UserViewModel.cs",
@@ -256,7 +252,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "HRController.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\HRController.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\HRController.cs",
@@ -268,7 +264,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "LecturerController.cs",
               "DocumentMoniker": "C:\\Users\\lab_services_student\\Documents\\GitHub\\prog6212-part1-MachogaKhumo\\Contract Monthly Claim System\\Controllers\\LecturerController.cs",
               "RelativeDocumentMoniker": "Contract Monthly Claim System\\Controllers\\LecturerController.cs",
