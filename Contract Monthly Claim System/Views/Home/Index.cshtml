@@ -1,70 +1,140 @@
 ﻿@{
-    ViewData["Title"] = "Welcome to CMCS";
+    ViewData["Title"] = "Contract Monthly Claim System";
     Layout = "_Layout";
 }
 
 <div class="container-fluid py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <!-- Prototype Note -->
-            <div class="card shadow-sm mb-5" style="border: 2px solid #0074b7;">
-                <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
-                    <h5 class="mb-0">🚀 Demonstration Prototype</h5>
-                </div>
-                <div class="card-body text-center">
-                    <p class="text-muted mb-0">
-                        This system is a <strong>prototype</strong>.
-                        All claims and documents shown here are <em>mock data</em> for testing purposes only.
-                    </p>
+            <!-- System Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="bi bi-clipboard-check"></i> Contract Monthly Claim System
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Streamline your monthly claim submissions, approvals, and management processes
+                </p>
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="alert alert-info border-0">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Professional System</strong> - Real-time claim processing with secure user management
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Demo Login Cards -->
+            <!-- Feature Highlights -->
+            <div class="row mb-5">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon bg-primary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-send-check text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>Efficient Claim Submission</h5>
+                    <p class="text-muted">Lecturers can easily submit monthly claims with automated calculations</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon bg-success bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-shield-check text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>Secure Approval Workflow</h5>
+                    <p class="text-muted">Multi-level approval process with coordinator and manager verification</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon bg-info bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-graph-up text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5>Comprehensive Reporting</h5>
+                    <p class="text-muted">HR administrators can generate detailed reports and manage users</p>
+                </div>
+            </div>
+
+            <!-- Role-Based Access Cards -->
             <div class="row g-4">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card h-100 shadow-sm border-0 feature-card">
-                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
-                            <h6 class="mb-0">👨‍🏫 Lecturer</h6>
+                        <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #0074b7, #0056b3);">
+                            <h6 class="mb-0"><i class="bi bi-person-badge"></i> Lecturer</h6>
                         </div>
-                        <div class="card-body text-center">
-                            <div style="font-size: 3rem;">👨‍🏫</div>
-                            <p class="text-muted small my-3">Submit claims and track claim status.</p>
-                            <a href="@Url.Action("Login", "Home")?role=Lecturer"
-                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
-                                Login as Lecturer
+                        <div class="card-body text-center p-4">
+                            <div style="font-size: 3rem; color: #0074b7;">👨‍🏫</div>
+                            <p class="text-muted small my-3">Submit monthly claims, upload supporting documents, and track approval status.</p>
+                            <a href="@Url.Action("Login", "Home")" class="btn btn-sm px-4 text-white mt-3" style="background-color: #0074b7;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login as Lecturer
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card h-100 shadow-sm border-0 feature-card">
-                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
-                            <h6 class="mb-0">👔 Coordinator</h6>
+                        <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #fd7e14, #e55a00);">
+                            <h6 class="mb-0"><i class="bi bi-person-gear"></i> Coordinator</h6>
                         </div>
-                        <div class="card-body text-center">
-                            <div style="font-size: 3rem;">👔</div>
-                            <p class="text-muted small my-3">Review and approve submitted claims.</p>
-                            <a href="@Url.Action("Login", "Home")?role=Coordinator"
-                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
-                                Login as Coordinator
+                        <div class="card-body text-center p-4">
+                            <div style="font-size: 3rem; color: #fd7e14;">👔</div>
+                            <p class="text-muted small my-3">Review and verify submitted claims before forwarding for final approval.</p>
+                            <a href="@Url.Action("Login", "Home")" class="btn btn-sm px-4 text-white mt-3" style="background-color: #fd7e14;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login as Coordinator
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <div class="card h-100 shadow-sm border-0 feature-card">
-                        <div class="card-header text-white text-center py-3" style="background-color: #0074b7;">
-                            <h6 class="mb-0">💼 Manager</h6>
+                        <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #198754, #0d6e3f);">
+                            <h6 class="mb-0"><i class="bi bi-person-check"></i> Manager</h6>
                         </div>
-                        <div class="card-body text-center">
-                            <div style="font-size: 3rem;">💼</div>
-                            <p class="text-muted small my-3">Final approvals and overall oversight.</p>
-                            <a href="@Url.Action("Login", "Home")?role=Manager"
-                               class="btn btn-sm px-4 text-white" style="background-color: #0074b7;">
-                                Login as Manager
+                        <div class="card-body text-center p-4">
+                            <div style="font-size: 3rem; color: #198754;">💼</div>
+                            <p class="text-muted small my-3">Provide final approval on verified claims and oversee the approval process.</p>
+                            <a href="@Url.Action("Login", "Home")" class="btn btn-sm px-4 text-white mt-3" style="background-color: #198754;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login as Manager
                             </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0 feature-card">
+                        <div class="card-header text-white text-center py-3" style="background: linear-gradient(135deg, #6f42c1, #553099);">
+                            <h6 class="mb-0"><i class="bi bi-person-vcard"></i> HR Administrator</h6>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div style="font-size: 3rem; color: #6f42c1;">👥</div>
+                            <p class="text-muted small my-3">Manage user accounts, set hourly rates, and generate system reports.</p>
+                            <a href="@Url.Action("Login", "Home")" class="btn btn-sm px-4 text-white mt-3" style="background-color: #6f42c1;">
+                                <i class="bi bi-box-arrow-in-right"></i> Login as HR
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Stats (Optional - can be dynamic later) -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="card bg-light border-0">
+                        <div class="card-body text-center py-4">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <h4 class="text-primary mb-1">4</h4>
+                                    <small class="text-muted">User Roles</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <h4 class="text-success mb-1">2-Tier</h4>
+                                    <small class="text-muted">Approval Process</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <h4 class="text-info mb-1">Secure</h4>
+                                    <small class="text-muted">File Uploads</small>
+                                </div>
+                                <div class="col-md-3">
+                                    <h4 class="text-warning mb-1">Real-time</h4>
+                                    <small class="text-muted">Status Tracking</small>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -74,22 +144,37 @@
 </div>
 
 <style>
-    .card {
-        border-radius: 14px;
-        transition: all 0.3s ease;
+    .feature-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 12px;
     }
 
-    .feature-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 10px 25px rgba(0,0,0,0.12) !important;
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15) !important;
+        }
+
+    .feature-icon {
+        transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1);
+    }
+
+    .card-header {
+        border-radius: 12px 12px 0 0 !important;
+        border-bottom: none;
     }
 
     .btn {
         border-radius: 8px;
         font-weight: 500;
+        transition: all 0.3s ease;
     }
 
-    .card-header {
-        border-bottom: none;
-    }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
 </style>

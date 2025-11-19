@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CMCSTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+984b6c3597a0afb1531398c849ea1dee6b76b8b2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+626e4bf3e8dc6187c244232727ea8f1b8d84bc49")]
 [assembly: System.Reflection.AssemblyProductAttribute("CMCSTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CMCSTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

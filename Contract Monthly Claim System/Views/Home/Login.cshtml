@@ -6,8 +6,7 @@
     <div class="col-md-6">
         <div class="card p-3">
             <h4 class="mb-3">🔑Login (Demo)</h4>
-            <form asp-action="Login" method="post">
-                @*
+            <form asp-action="Login" method="post">               
                 <div class="mb-3">
                     <label asp-for="Email"></label>
                     <input asp-for="Email" class="form-control" placeholder="email@example.com" />
@@ -18,13 +17,13 @@
                     <input asp-for="Password" type="password" class="form-control" />
                     <span asp-validation-for="Password" class="text-danger"></span>
                 </div>
-                *@
                 <div class="mb-3">
                     <label asp-for="Role"></label>
                     <select asp-for="Role" class="form-select">
                         <option value="Lecturer">Lecturer</option>
                         <option value="Coordinator">Programme Coordinator</option>
                         <option value="Manager">Academic Manager</option>
+                        <option value="HR">HR</option>
                     </select>
                     <span asp-validation-for="Role" class="text-danger"></span>
                 </div>
