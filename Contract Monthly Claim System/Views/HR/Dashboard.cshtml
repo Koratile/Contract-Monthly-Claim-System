@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "HR Dashboard";
+    Layout = "_Layout";
+    var stats = ViewBag.Stats as dynamic;
+}
+
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@stats.TotalUsers</h4>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-people-fill" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@stats.TotalLecturers</h4>
+                        <p>Lecturers</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-person-badge" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@stats.TotalClaims</h4>
+                        <p>Total Claims</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-file-earmark-text" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>@stats.PendingClaims</h4>
+                        <p>Pending Claims</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-clock-history" style="font-size: 2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="@Url.Action("ManageUsers")" class="btn btn-primary">
+                        <i class="bi bi-people"></i> Manage Users
+                    </a>
+                    <a href="@Url.Action("AddUser")" class="btn btn-success">
+                        <i class="bi bi-person-plus"></i> Add New User
+                    </a>
+                    <a href="@Url.Action("Reports")" class="btn btn-info">
+                        <i class="bi bi-graph-up"></i> View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>System Overview</h5>
+            </div>
+            <div class="card-body">
+                <p>Welcome to the HR Dashboard. As an HR administrator, you can:</p>
+                <ul>
+                    <li>Add and manage all system users</li>
+                    <li>Set lecturer hourly rates</li>
+                    <li>Generate reports on claim activity</li>
+                    <li>Monitor system usage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

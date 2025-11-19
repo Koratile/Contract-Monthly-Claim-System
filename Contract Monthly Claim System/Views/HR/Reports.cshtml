@@ -1,0 +1,133 @@
+﻿@model List<Claim>
+@{
+    ViewData["Title"] = "Reports";
+    Layout = "_Layout";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4>Claims Reports</h4>
+        <a href="@Url.Action("GeneratePdfReport")" class="btn btn-primary">
+            <i class="bi bi-download"></i> Download PDF Report
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5>Total Approved Claims</h5>
+                        <h3 class="text-success">@Model.Count</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5>Total Amount</h5>
+                        <h3 class="text-primary">R @Model.Sum(c => c.TotalAmount)</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5>Average Claim</h5>
+                        <h3 class="text-info">R @(Model.Any() ? Model.Average(c => c.TotalAmount).ToString("F2") : "0")</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-light">
+                    <div class="card-body text-center">
+                        <h5>Total Hours</h5>
+                        <h3 class="text-warning">@Model.Sum(c => c.Hours)</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Lecturer</th>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Submitted</th>
+                            <th>Approved</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model)
+                        {
+                            <tr>
+                                <td>#@claim.Id</td>
+                                <td>@claim.LecturerName</td>
+                                <td>@claim.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@claim.Hours</td>
+                                <td class="fw-bold text-success">R @claim.TotalAmount</td>
+                                <td>
+                                    <span class="badge bg-success">@claim.Status</span>
+                                </td>
+                                <td>@claim.SubmitDate.ToString("dd MMM yyyy")</td>
+                                <td>@claim.ApprovedDate?.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-secondary">
+                        <tr>
+                            <td colspan="4" class="text-end fw-bold">Totals:</td>
+                            <td class="fw-bold text-success">R @Model.Sum(c => c.TotalAmount)</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="mt-4">
+                <h5>Summary by Lecturer</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Lecturer</th>
+                                <th>Claims Count</th>
+                                <th>Total Hours</th>
+                                <th>Total Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var lecturer in Model.GroupBy(c => c.LecturerName))
+                            {
+                                <tr>
+                                    <td>@lecturer.Key</td>
+                                    <td>@lecturer.Count()</td>
+                                    <td>@lecturer.Sum(c => c.Hours)</td>
+                                    <td>R @lecturer.Sum(c => c.TotalAmount)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5 class="text-muted">No approved claims found</h5>
+                <p class="text-muted">There are no approved claims to generate reports for.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">@TempData["SuccessMessage"]</div>
+}

@@ -2,6 +2,7 @@
 @{
     var role = HttpContextAccessor.HttpContext?.Session.GetString("Role") ?? "Guest";
     var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? string.Empty;
+
 }
 
 <!DOCTYPE html>
@@ -79,7 +80,13 @@
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Home")">🏠Dashboard</a></li>
 
-                    @if (role == "👥Lecturer")
+                    @if (role == "HR")
+                    {
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "HR")">🏠 HR Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageUsers", "HR")">👥 Manage Users</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Reports", "HR")">📊 Reports</a></li>
+                    }
+                    else if (role == "Lecturer")
                     {
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Lecturer")">🏠Dashboard</a></li>
                         <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">📝Submit Claim</a></li>
