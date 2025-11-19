@@ -31,10 +31,9 @@ namespace Contract_Monthly_Claim_System
                 options.Cookie.IsEssential = true;
             });
 
-            // Database Configuration
-            var conn = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=cmcs.db";
+            // Replace SQLite with SQL Server
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlite(conn));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             // SignalR for real-time updates
             builder.Services.AddSignalR();
