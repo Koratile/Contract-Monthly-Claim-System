@@ -19,6 +19,12 @@ namespace Contract_Monthly_Claim_System.Controllers
             _hubContext = hubContext;
         }
 
+        //opens dashboard
+        public IActionResult Dashboard()
+        {
+            return View();
+        }
+
         public IActionResult Index()
         {
             return View();

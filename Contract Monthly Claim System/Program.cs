@@ -1,4 +1,4 @@
-using Contract_Monthly_Claim_System.Data;
+﻿using Contract_Monthly_Claim_System.Data;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

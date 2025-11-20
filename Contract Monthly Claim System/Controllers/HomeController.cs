@@ -11,25 +11,21 @@ namespace Contract_Monthly_Claim_System.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Constructor injection
         public HomeController(ApplicationDbContext context)
         {
             _context = context;
         }
 
-        // Landing page
         public IActionResult Index()
         {
             return View();
         }
 
-        // Show login view
         public IActionResult Login()
         {
             return View(new LoginViewModel());
         }
 
-        // POST login: login with proper authentication
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
@@ -41,7 +37,8 @@ namespace Contract_Monthly_Claim_System.Controllers
             var user = await _context.Users
                 .FirstOrDefaultAsync(u => u.Email == model.Email && u.IsActive);
 
-            if (user != null && BCrypt.Net.BCrypt.Verify(model.Password, user.PasswordHash))
+            // SIMPLE PASSWORD CHECK - compare plain text
+            if (user != null && user.PasswordHash == model.Password)
             {
                 HttpContext.Session.SetString("UserId", user.Id.ToString());
                 HttpContext.Session.SetString("UserName", user.FullName);
@@ -65,7 +62,6 @@ namespace Contract_Monthly_Claim_System.Controllers
             return View(model);
         }
 
-        // Dashboard: role-aware (profile)
         public IActionResult Dashboard()
         {
             var role = HttpContext.Session.GetString("Role") ?? "Guest";

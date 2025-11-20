@@ -1,8 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Contract_Monthly_Claim_System.Data;
+﻿using Contract_Monthly_Claim_System.Data;
 using Contract_Monthly_Claim_System.Models;
 using Contract_Monthly_Claim_System.Models.ViewModel;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
+using PdfSharpCore.Pdf;
+using PdfSharpCore.Drawing;
 
 namespace Contract_Monthly_Claim_System.Controllers
 {
@@ -146,7 +150,7 @@ namespace Contract_Monthly_Claim_System.Controllers
             return RedirectToAction("ManageUsers");
         }
 
-        // Generate Reports
+        // Reports View
         public async Task<IActionResult> Reports()
         {
             var claims = await _context.Claims
@@ -159,7 +163,7 @@ namespace Contract_Monthly_Claim_System.Controllers
             return View(claims);
         }
 
-        // Generate PDF Report
+        // ✅ Generate PDF Report (using PdfSharpCore)
         public async Task<IActionResult> GeneratePdfReport()
         {
             var claims = await _context.Claims
@@ -168,23 +172,52 @@ namespace Contract_Monthly_Claim_System.Controllers
                 .OrderByDescending(c => c.ApprovedDate)
                 .ToListAsync();
 
-            // Simple report generation
-            var reportContent = $"=== APPROVED CLAIMS REPORT ===\n";
-            reportContent += $"Generated on: {DateTime.Now:yyyy-MM-dd HH:mm}\n";
-            reportContent += $"Total Approved Claims: {claims.Count}\n\n";
+            var doc = new PdfDocument();
+            var page = doc.AddPage();
+            var gfx = XGraphics.FromPdfPage(page);
 
+            var fontHeader = new XFont("Verdana", 14, XFontStyle.Bold);
+            var fontRow = new XFont("Verdana", 12);
+
+            int y = 40;
+
+            // Title
+            gfx.DrawString("=== APPROVED CLAIMS REPORT ===", fontHeader, XBrushes.Black,
+                new XRect(40, y, page.Width, page.Height), XStringFormats.TopLeft);
+            y += 30;
+            gfx.DrawString($"Generated on: {DateTime.Now:yyyy-MM-dd HH:mm}", fontRow, XBrushes.Black,
+                new XRect(40, y, page.Width, page.Height), XStringFormats.TopLeft);
+            y += 40;
+
+            // Table headers
+            gfx.DrawString("ID", fontHeader, XBrushes.Black, new XRect(40, y, 50, page.Height), XStringFormats.TopLeft);
+            gfx.DrawString("Lecturer", fontHeader, XBrushes.Black, new XRect(90, y, 150, page.Height), XStringFormats.TopLeft);
+            gfx.DrawString("Period", fontHeader, XBrushes.Black, new XRect(250, y, 100, page.Height), XStringFormats.TopLeft);
+            gfx.DrawString("Hours", fontHeader, XBrushes.Black, new XRect(360, y, 60, page.Height), XStringFormats.TopLeft);
+            gfx.DrawString("Rate", fontHeader, XBrushes.Black, new XRect(430, y, 80, page.Height), XStringFormats.TopLeft);
+            gfx.DrawString("Amount", fontHeader, XBrushes.Black, new XRect(520, y, 100, page.Height), XStringFormats.TopLeft);
+            y += 25;
+
+            // Table rows
             foreach (var claim in claims)
             {
-                reportContent += $"ID: {claim.Id} | Lecturer: {claim.LecturerName} | " +
-                               $"Period: {claim.MonthYear:MMM yyyy} | " +
-                               $"Hours: {claim.Hours} | Rate: R{claim.Rate} | " +
-                               $"Amount: R{claim.TotalAmount}\n";
+                gfx.DrawString(claim.Id.ToString(), fontRow, XBrushes.Black, new XRect(40, y, 50, page.Height), XStringFormats.TopLeft);
+                gfx.DrawString(claim.LecturerName, fontRow, XBrushes.Black, new XRect(90, y, 150, page.Height), XStringFormats.TopLeft);
+                gfx.DrawString(claim.MonthYear.ToString("MMM yyyy"), fontRow, XBrushes.Black, new XRect(250, y, 100, page.Height), XStringFormats.TopLeft);
+                gfx.DrawString(claim.Hours.ToString(), fontRow, XBrushes.Black, new XRect(360, y, 60, page.Height), XStringFormats.TopLeft);
+                gfx.DrawString($"R{claim.Rate}", fontRow, XBrushes.Black, new XRect(430, y, 80, page.Height), XStringFormats.TopLeft);
+                gfx.DrawString($"R{claim.TotalAmount}", fontRow, XBrushes.Black, new XRect(520, y, 100, page.Height), XStringFormats.TopLeft);
+                y += 20;
             }
 
-            reportContent += $"\nTotal Amount: R{claims.Sum(c => c.TotalAmount)}";
+            // Total
+            y += 30;
+            gfx.DrawString($"Total Amount: R{claims.Sum(c => c.TotalAmount)}", fontHeader, XBrushes.Black,
+                new XRect(40, y, page.Width, page.Height), XStringFormats.TopLeft);
 
-            var bytes = System.Text.Encoding.UTF8.GetBytes(reportContent);
-            return File(bytes, "application/pdf", $"ClaimsReport_{DateTime.Now:yyyyMMdd_HHmm}.pdf");
+            using var ms = new MemoryStream();
+            doc.Save(ms, false);
+            return File(ms.ToArray(), "application/pdf", $"ClaimsReport_{DateTime.Now:yyyyMMdd_HHmm}.pdf");
         }
     }
 }

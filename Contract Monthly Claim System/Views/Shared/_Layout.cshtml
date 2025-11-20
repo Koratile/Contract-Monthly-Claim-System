@@ -2,7 +2,6 @@
 @{
     var role = HttpContextAccessor.HttpContext?.Session.GetString("Role") ?? "Guest";
     var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? string.Empty;
-
 }
 
 <!DOCTYPE html>
@@ -13,6 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <style>
+        /* Your existing styles preserved */
         :root {
             --c-light: #bfd7ed;
             --c-mid: #60a3d9;
@@ -64,49 +64,43 @@
         }
 
         .badge-submitted {
-            background-color: #ff6f00; /* deep orange */
+            background-color: #ff6f00;
             color: #fff;
         }
-
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="@Url.Action("Index", "Home")">📋 CMCS</a>
+            <a class="navbar-brand" href="@Url.Action("Dashboard", role)">📋 CMCS</a>
 
             <div class="collapse navbar-collapse">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Home")">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Home")">🏠Dashboard</a></li>
-
                     @if (role == "HR")
                     {
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "HR")">🏠 HR Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageUsers", "HR")">👥 Manage Users</a></li>
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Reports", "HR")">📊 Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "HR")">🏠 Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageUsers", "HR")">👥 Manage Users</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Reports", "HR")">📊 Reports</a></li>
                     }
                     else if (role == "Lecturer")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard","Lecturer")">🏠Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim","Lecturer")">📝Submit Claim</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments","Lecturer")">📎Upload Documents</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus","Lecturer")">📊Track Status</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History","Lecturer")">📂My Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Lecturer")">🏠 Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim", "Lecturer")">📝 Submit Claim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History", "Lecturer")">📂 My Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments", "Lecturer")">📎 Upload Documents</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus", "Lecturer")">📊 Track Status</a></li>
                     }
-
                     else if (role == "Coordinator")
                     {
-                      
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")">⏳Pending Claims</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ClaimDetails", "Coordinator", new { id = 5 })">📄 Claim Details</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅Approved Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Coordinator")">🏠 Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")">⏳ Pending Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Coordinator")">✅ Approved Claims</a></li>
                     }
                     else if (role == "Manager")
                     {
-                       
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Manager")">⏳Final Approval</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅Approved Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Manager")">🏠 Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Manager")">⏳ Final Approval</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅ Approved Claims</a></li>
                     }
                 </ul>
 
@@ -121,9 +115,9 @@
                             <span>Not signed in</span>
                         }
                     </div>
-                    @if (!string.IsNullOrEmpty(role) && role != "Guest")
+                    @if (role != "Guest")
                     {
-                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout","Home")">🚪Logout</a>
+                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout", "Home")">🚪 Logout</a>
                     }
                 </div>
             </div>

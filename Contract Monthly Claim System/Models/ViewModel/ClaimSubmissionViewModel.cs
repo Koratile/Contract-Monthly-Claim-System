@@ -10,12 +10,12 @@ namespace Contract_Monthly_Claim_System.Models.ViewModel
         public DateTime MonthYear { get; set; } = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
 
         [Required(ErrorMessage = "Please enter the number of hours worked")]
-        [Range(1, 500, ErrorMessage = "Hours must be between 1 and 500")]
+        [Range(1, 180, ErrorMessage = "Hours must be between 1 and 180")]
         [Display(Name = "Total Hours Worked")]
         public decimal HoursWorked { get; set; }
 
         [Display(Name = "Hourly Rate")]
-        public decimal HourlyRate { get; set; } = 250;
+        public decimal HourlyRate { get; set; }
 
         public ClaimStatus Status { get; set; } = ClaimStatus.Submitted;
         public DateTime SubmitDate { get; set; } = DateTime.Now;
