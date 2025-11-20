@@ -15,11 +15,14 @@ namespace Contract_Monthly_Claim_System.Services
             _iv = Encoding.UTF8.GetBytes("KhumoInitVector12"); // Exactly 16 bytes
         }
 
+        // Encrypt plain text (used for .txt or string-based content)
         public string Encrypt(string plainText)
         {
             using var aes = Aes.Create();
             aes.Key = _key;
             aes.IV = _iv;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
             var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
             var plainBytes = Encoding.UTF8.GetBytes(plainText);
@@ -30,14 +33,18 @@ namespace Contract_Monthly_Claim_System.Services
                 cs.Write(plainBytes, 0, plainBytes.Length);
                 cs.FlushFinalBlock();
             }
+
             return Convert.ToBase64String(ms.ToArray());
         }
 
+        // Decrypt string content
         public string Decrypt(string cipherText)
         {
             using var aes = Aes.Create();
             aes.Key = _key;
             aes.IV = _iv;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
             var decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
             var cipherBytes = Convert.FromBase64String(cipherText);
@@ -48,12 +55,14 @@ namespace Contract_Monthly_Claim_System.Services
             return reader.ReadToEnd();
         }
 
-        // Add missing method implementation (lecturer feedback)
+        // ✅ Encrypt binary files (e.g., .docx, .xlsx, .pdf)
         public byte[] EncryptBinary(byte[] data)
         {
             using var aes = Aes.Create();
             aes.Key = _key;
             aes.IV = _iv;
+            aes.Mode = CipherMode.CBC;
+            aes.Padding = PaddingMode.PKCS7;
 
             using var encryptor = aes.CreateEncryptor(aes.Key, aes.IV);
             using var ms = new MemoryStream();
@@ -62,6 +71,7 @@ namespace Contract_Monthly_Claim_System.Services
                 cs.Write(data, 0, data.Length);
                 cs.FlushFinalBlock();
             }
+
             return ms.ToArray();
         }
     }

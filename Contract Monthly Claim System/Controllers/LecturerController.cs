@@ -106,6 +106,8 @@ namespace Contract_Monthly_Claim_System.Controllers
                 }
             }
 
+            // Ensure hourly rate is preserved when returning to view
+            model.HourlyRate = user.HourlyRate.Value;
             return View(model);
         }
 
@@ -153,8 +155,8 @@ namespace Contract_Monthly_Claim_System.Controllers
                 using var ms = new MemoryStream();
                 await stream.CopyToAsync(ms);
                 var fileBytes = ms.ToArray();
-
                 var encryptedBytes = _encryptionService.EncryptBinary(fileBytes);
+
                 await System.IO.File.WriteAllBytesAsync(encryptedPath, encryptedBytes);
 
                 TempData["SuccessMessage"] = $"File '{file.FileName}' uploaded and encrypted successfully!";
@@ -206,8 +208,8 @@ namespace Contract_Monthly_Claim_System.Controllers
 
                 var allowedExtensions = new[] { ".pdf", ".docx", ".xlsx", ".jpg", ".jpeg", ".png" };
                 var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
-
                 if (!allowedExtensions.Contains(fileExtension)) continue;
+
                 if (file.Length > 5 * 1024 * 1024) continue;
 
                 try
@@ -219,8 +221,8 @@ namespace Contract_Monthly_Claim_System.Controllers
                     using var ms = new MemoryStream();
                     await stream.CopyToAsync(ms);
                     var fileBytes = ms.ToArray();
-
                     var encryptedBytes = _encryptionService.EncryptBinary(fileBytes);
+
                     await System.IO.File.WriteAllBytesAsync(encryptedPath, encryptedBytes);
 
                     var document = new Document

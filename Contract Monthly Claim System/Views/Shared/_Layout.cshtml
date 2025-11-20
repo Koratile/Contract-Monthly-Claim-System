@@ -3,7 +3,6 @@
     var role = HttpContextAccessor.HttpContext?.Session.GetString("Role") ?? "Guest";
     var userName = HttpContextAccessor.HttpContext?.Session.GetString("UserName") ?? string.Empty;
 }
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -11,13 +10,13 @@
     <title>@ViewData["Title"] - 📋CMCS</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
     <style>
-        /* Your existing styles preserved */
         :root {
-            --c-light: #bfd7ed;
-            --c-mid: #60a3d9;
-            --c-primary: #0074b7;
-            --c-dark: #003b73;
+            --baby-blue: #bfd7ed;
+            --blue-grotto: #60a3d9;
+            --royal-blue: #0074b7;
+            --navy-blue: #003b73;
             --muted: #6c757d;
         }
 
@@ -27,7 +26,7 @@
         }
 
         .navbar {
-            background: var(--c-dark);
+            background: var(--navy-blue);
             box-shadow: 0 2px 6px rgba(0,0,0,0.08);
         }
 
@@ -38,19 +37,28 @@
         .card {
             border-radius: .8rem;
             box-shadow: 0 6px 18px rgba(3, 37, 76, 0.06);
+            border: 1px solid var(--baby-blue);
+        }
+
+        .card-header {
+            background: var(--navy-blue) !important;
+            color: white !important;
+            border-bottom: 1px solid var(--royal-blue);
+            font-weight: 600;
         }
 
         .btn-primary {
-            background: var(--c-primary);
+            background: var(--royal-blue);
             border: none;
         }
 
             .btn-primary:hover {
-                background: var(--c-mid);
+                background: var(--blue-grotto);
             }
 
         .feature-card {
             transition: transform .12s ease, box-shadow .12s ease;
+            border: 1px solid var(--baby-blue);
         }
 
             .feature-card:hover {
@@ -58,57 +66,80 @@
                 box-shadow: 0 8px 30px rgba(0,0,0,0.08);
             }
 
-        .badge-pending {
+        .table thead {
+            background: var(--baby-blue);
+        }
+
+        .alert-success {
+            background: var(--baby-blue);
+            border: 1px solid var(--blue-grotto);
+            color: var(--navy-blue);
+        }
+
+        .badge-primary {
+            background: var(--royal-blue);
+        }
+
+        .badge-success {
+            background: #198754;
+        }
+
+        .badge-warning {
             background: #ffc107;
             color: #212529;
         }
 
-        .badge-submitted {
-            background-color: #ff6f00;
-            color: #fff;
+        .badge-danger {
+            background: #dc3545;
+        }
+
+        .progress-bar {
+            background: var(--royal-blue);
         }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="@Url.Action("Dashboard", role)">📋 CMCS</a>
-
-            <div class="collapse navbar-collapse">
+            <a class="navbar-brand fw-bold" href="@Url.Action("Dashboard", role)">
+                <i class="bi bi-clipboard-check"></i> Contract Monthly Claim System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     @if (role == "HR")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "HR")">🏠 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageUsers", "HR")">👥 Manage Users</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Reports", "HR")">📊 Reports</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "HR")"><i class="bi bi-house"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("ManageUsers", "HR")"><i class="bi bi-people"></i> Manage Users</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Reports", "HR")"><i class="bi bi-graph-up"></i> Reports</a></li>
                     }
                     else if (role == "Lecturer")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Lecturer")">🏠 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim", "Lecturer")">📝 Submit Claim</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History", "Lecturer")">📂 My Claims</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("UploadDocuments", "Lecturer")">📎 Upload Documents</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus", "Lecturer")">📊 Track Status</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Lecturer")"><i class="bi bi-house"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("SubmitClaim", "Lecturer")"><i class="bi bi-file-earmark-plus"></i> Submit Claim</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("History", "Lecturer")"><i class="bi bi-folder"></i> My Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("TrackStatus", "Lecturer")"><i class="bi bi-clock-history"></i> Track Status</a></li>
                     }
                     else if (role == "Coordinator")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Coordinator")">🏠 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")">⏳ Pending Claims</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Coordinator")">✅ Approved Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Coordinator")"><i class="bi bi-house"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Coordinator")"><i class="bi bi-clock"></i> Pending Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Coordinator")"><i class="bi bi-check-circle"></i> Approved Claims</a></li>
                     }
                     else if (role == "Manager")
                     {
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Manager")">🏠 Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Manager")">⏳ Final Approval</a></li>
-                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")">✅ Approved Claims</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Dashboard", "Manager")"><i class="bi bi-house"></i> Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Pending", "Manager")"><i class="bi bi-clock"></i> Final Approval</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Approved", "Manager")"><i class="bi bi-check-circle"></i> Approved Claims</a></li>
                     }
                 </ul>
-
                 <div class="d-flex align-items-center gap-3">
                     <div class="navbar-text">
                         @if (!string.IsNullOrEmpty(userName))
                         {
-                            <span>Logged in as: <strong>@userName</strong> (<em>@role</em>)</span>
+                            <span>Welcome, <strong>@userName</strong> (<em>@role</em>)</span>
                         }
                         else
                         {
@@ -117,7 +148,7 @@
                     </div>
                     @if (role != "Guest")
                     {
-                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout", "Home")">🚪 Logout</a>
+                        <a class="btn btn-outline-light btn-sm" href="@Url.Action("Logout", "Home")"><i class="bi bi-box-arrow-right"></i> Logout</a>
                     }
                 </div>
             </div>
@@ -128,8 +159,10 @@
         @RenderBody()
     </div>
 
-    <footer class="mt-5 py-3 text-center text-muted">
-        &copy; @DateTime.Now.Year - Contract Monthly Claim System
+    <footer class="mt-5 py-4 text-center text-white" style="background-color: var(--navy-blue);">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Contract Monthly Claim System
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
