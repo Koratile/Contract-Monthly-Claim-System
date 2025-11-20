@@ -116,12 +116,12 @@ Part 3 introduces major enhancements based on lecturer feedback, including HR ad
 
 ## 📊 Development Approach
 
-### Project Timeline
-- **Weeks 1-2**: HR management system development
-- **Weeks 3-4**: Document upload system enhancement  
-- **Weeks 5-6**: User interface refinement
-- **Weeks 7-8**: Reporting and advanced features
-- **Weeks 9-10**: Testing and final polish
+
+- HR management system development
+- Document upload system enhancement  
+- User interface refinement
+- Reporting and advanced features
+- Testing and final polish
 
 ### Quality Assurance
 - User acceptance testing across all roles
