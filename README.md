@@ -1,155 +1,155 @@
+# Lecturer Claims Management System  
+**ASP.NET Core MVC — Part 3**
 
-## Lecturer Claims Management System
-
-### (ASP.NET Core MVC — Part 2)
-
-## 📌 Project Overview
-
-The **Lecturer Claims Management System** is a digital platform designed to streamline the **submission, verification, and approval** of monthly claims for part-time lecturers.
-This project builds upon the **prototype from Part 1** by introducing a **functional backend**, **database integration**, **user roles**, and **unit testing** for reliability.
-
-The system supports three user roles — **Lecturer**, **Programme Coordinator**, and **Academic Manager** — each responsible for different stages of the claim lifecycle.
+## 📋 Project Overview  
+The **Lecturer Claims Management System** is a web-based platform that streamlines the submission, verification, and approval of monthly claims for part-time lecturers.  
+Part 3 introduces major enhancements based on lecturer feedback, including HR administration, secure document handling, professional reporting, and a complete four-role workflow.
 
 ---
 
-## 🎯 System Features (User-Centered)
+## 👥 User Roles & Features
 
-### 👨‍🏫 Lecturer Interface
+### 👥 HR Administrator  
+- Manage all system users (lecturers, coordinators, managers)  
+- Set and update lecturer hourly rates  
+- Generate PDF reports with financial summaries  
+- Monitor system activity and claim statistics  
 
-* **Claim Submission Form**
-  Lecturers can submit new claims by entering teaching hours, hourly rate, and claim details.
-  Supporting documents (PDF) can be uploaded through an interactive form.
-* **Claim Tracking Dashboard**
-  Displays claim history with real-time status updates — *Pending, Verified,* or *Approved*.
-* **Document Uploads**
-  Secure section for adding or viewing attached claim files.
+### 👨‍🏫 Lecturer  
+- Submit monthly claims with automatic amount calculation  
+- Upload supporting documents (PDF, Word, Excel, images)  
+- Track claim status with visual progress indicators  
+- View complete claim history and submission details  
 
----
+### 🧾 Programme Coordinator  
+- Review and verify submitted claims  
+- Access uploaded documents for validation  
+- Forward approved claims to academic managers  
+- Reject incomplete or incorrect submissions  
 
-### 🧾 Programme Coordinator Interface
-
-* **Verification Panel**
-  Displays pending lecturer claims requiring review.
-* **Claim Review & Decision**
-  Coordinators can **verify** or **reject** submitted claims.
-* **Document Access**
-  Claims include direct access to attached PDFs for review before decision-making.
-
----
-
-### 🎓 Academic Manager Interface
-
-* **Approval Overview**
-  Shows claims verified by coordinators awaiting managerial approval.
-* **Approval Actions**
-  Allows managers to finalize claims, marking them as officially approved for payment processing.
-* **Summary Reporting**
-  Provides a summarized list of total claims processed within a specific period.
+### 🎓 Academic Manager  
+- Provide final approval on verified claims  
+- Oversee complete approval workflow  
+- Ensure institutional compliance  
+- Access approval history and records  
 
 ---
 
-## 🧩 Enhancements from Part 1 to Part 2
+## 🚀 Enhancements from Part 2 to Part 3
 
-| Category                | Part 1                   | Part 2 Update                                                           |
-| ----------------------- | ------------------------ | ----------------------------------------------------------------------- |
-| **Data Handling**       | Dummy in-memory data     | Real database connection using **SQLite**                               |
-| **Functionality**       | Static GUI prototype     | Fully functional role-based claim workflow                              |
-| **Users**               | Single lecturer mockup   | Three users: Lecturer, Programme Coordinator, Academic Manager          |
-| **Persistence**         | None                     | Claims, Users, and Documents stored in database                         |
-| **Document Management** | Demo upload UI           | Real file storage using absolute path referencing (`Path.Contains()`)   |
-| **Testing**             | None                     | Added **Unit Tests** project to validate business logic and controllers |
-| **Design Plan**         | Basic estimated timeline | Realistic task durations and milestones based on actual workload        |
-| **Version Control**     | Basic commits            | 10 structured commits reflecting incremental feature additions          |
+### 🔧 Fixed Critical Issues
+- **Document Upload System**: Fixed encryption errors that prevented file uploads
+- **Error Handling**: Added clear user feedback for validation issues  
+- **User Management**: Introduced complete HR administration capabilities
 
----
+### 🆕 New Features
+- **HR Role**: Complete user management and system configuration
+- **PDF Reporting**: Professional financial reports with claim summaries
+- **Enhanced Security**: Binary file encryption for all document types
+- **Professional UI**: Consistent color scheme and responsive design
 
-## ⚙️ Technical Overview
-
-* **Framework:** ASP.NET Core MVC (C#)
-* **Database:** SQLite (for simplicity and portability)
-* **IDE:** Visual Studio 2022
-* **Styling:** Bootstrap 5 (color palette includes soft blues like `#bfd7ed` for consistency and clarity)
-* **Version Control:** GitHub with incremental commits and detailed messages
-* **Testing:** xUnit-based Unit Testing project within the same solution
+### 📊 System Improvements
+- **Database Upgrade**: SQL Server with enhanced data relationships
+- **Real-time Calculations**: Automatic claim amount computation
+- **Role-based Access**: Four distinct user roles with separate permissions
+- **Mobile Responsive**: Works seamlessly across all devices
 
 ---
 
-## 🧪 Testing Overview
+## 🛠️ Technical Implementation
 
-A **dedicated Unit Test project** was added in Part 2 to ensure code reliability.
-Tests cover:
+### Built With
+- **ASP.NET Core MVC** - Web framework
+- **SQL Server** - Database management  
+- **Entity Framework** - Data access layer
+- **Bootstrap 5** - Responsive frontend
+- **PdfSharpCore** - PDF report generation
 
-* Claim calculation logic
-* Role-based access verification
-* File handling and path validation
-* Claim submission and verification workflows
-
-All tests are asynchronous (`async`) to allow multiple test executions simultaneously, improving efficiency during validation.
+### Security Features
+- Role-based access control
+- AES-128 file encryption
+- Session-based authentication
+- Input validation and sanitization
 
 ---
 
-## 🚀 Setup & Run Instructions
+## 🎨 Design System
 
-1. **Clone the repository:**
+### Color Palette
+- **Baby Blue** `#bfd7ed` - Backgrounds and highlights
+- **Blue Grotto** `#60a3d9` - Interactive elements
+- **Royal Blue** `#0074b7` - Primary actions
+- **Navy Blue** `#003b73` - Navigation and headers
 
+### User Experience
+- Intuitive navigation per user role
+- Clear visual hierarchy and typography
+- Responsive design for all screen sizes
+- Accessible form controls and feedback
+
+---
+
+## 📁 Installation & Setup
+
+### Prerequisites
+- .NET 6.0 SDK or later
+- SQL Server Express
+- Visual Studio 2022
+
+### Quick Start
+1. Clone the repository:
    ```bash
-   git clone https://github.com/IIEMSA/prog6212-part2-MachogaKhumo.git
+   git clone https://github.com/IIEMSA/prog6212-part1-MachogaKhumo.git
    ```
-2. **Open** the solution in **Visual Studio 2022**.
-3. **Build** the solution (`Ctrl + Shift + B`).
-4. **Run** the project using **IIS Express** or `dotnet run`.
-5. Access the system through your browser — the login will allow you to act as one of the three system users.
+
+2. Update database connection in `appsettings.json`
+
+3. Build and run the application:
+   ```bash
+   dotnet build
+   dotnet run
+   ```
+
+4. Access the system and login with demo credentials
 
 ---
 
-## 🧾 Documentation (LECTURER FEEDBACK:Refrain from mentions code terms in your task like controllers, views rather something like designing an interface for claim submission, timeframes for task can also be realist than underestimating.)
+## 📊 Development Approach
 
-The project was done in an iterative Agile based approach where functionality was delivered in phases. This guaranteed gradual development and chances to perfect GUI components and modelling of the system according to academic needs.
+### Project Timeline
+- **Weeks 1-2**: HR management system development
+- **Weeks 3-4**: Document upload system enhancement  
+- **Weeks 5-6**: User interface refinement
+- **Weeks 7-8**: Reporting and advanced features
+- **Weeks 9-10**: Testing and final polish
 
-A phased project plan was followed to ensure timely delivery:
-1.	Requirements Gathering:
-•	Define system roles, claim lifecycle, and minimum features.
-2.	Database and Models:
-•	Design UML class diagram and implement models (User, Claim, Approval, Document).
-3.	Controllers:
-•	Implement HomeController, LecturerController, and AdminController.
-•	Add role-based session logic.
-4.	Views:
-•	Create role-specific dashboards and navigation layouts.
-•	Add forms for claim submission, uploading documents, and approving claims.
-5.	Dummy Data Integration:
-•	Populate in-memory lists for claims, documents, and users.
-•	Make sure that roles are well divided in navigation.
-6.	GUI Refinement:
-•	Insert Bootstrap styling, dashboards with the help of cards, and Upload Documents tab.
-•	Ensure navigation clearly separates roles.
-7.	Testing & Documentation:
-•	Walk through each role’s workflow with dummy data.
-•	Capture GUI screenshots in visual studio.
-•	Write report, UML diagram, and README file.
-
-Dependencies:
-o	Models had to be completed before controllers.
-o	Controllers informed the views.
-o	Dummy data depended on finalized models.
-
-Resources:
-o	Frameworks: ASP.NET Core MVC, Bootstrap.
-o	Tools: Visual Studio 2022, GitHub for version control, Canva for colour palette, MS Word for documentation.
-o	Languages: C#, Razor (views), HTML/CSS.
-
+### Quality Assurance
+- User acceptance testing across all roles
+- Security validation and performance testing
+- Cross-browser compatibility checks
+- Mobile responsiveness verification
 
 ---
 
-## 🎥 **Project Demonstration Video**
-Watch the walkthrough and demo of the Lecturer Claims Management System on YouTube: [https://youtu.be/fXwxkJ_66bE
-]
+## 🎥 Demonstration
+
+**Watch the complete system walkthrough:**  
+[YouTube Demonstration Video](https://www.youtube.com/watch?v=sFD5by3YE6Y)
+
+The video demonstrates:
+- HR user management and system setup
+- Lecturer claim submission process
+- Coordinator verification workflow
+- Manager final approval steps
+- PDF report generation
 
 ---
 
 ## 🎓 Academic Context
 
-This project is part of the **PROG6212** module POE for Semester 2, 2025.
-The focus of Part 2 is on **backend functionality, database integration, and test-driven validation**, ensuring the system transitions from a prototype to a functioning academic-grade application.
+This project completes the **PROG6212** module requirements for Semester 2, 2025, demonstrating advanced web application development, database design, and user-centered design principles.
 
 ---
+
+*Last Updated: 20 November 2025*  
+*Version: 3.0 - Professional Release*
