@@ -1,0 +1,100 @@
+﻿@model List<PendingClaimViewModel>
+@{
+    ViewData["Title"] = "Coordinator - Approved Claims";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header text-white py-3">
+        <h4 class="mb-0">Approved Claims</h4>
+        <p class="mb-0 mt-1">Claims that have been verified and approved through the workflow</p>
+    </div>
+    <div class="card-body p-4">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-success">
+                        <tr>
+                            <th>Lecturer</th>
+                            <th>Period</th>
+                            <th>Hours</th>
+                            <th>Rate</th>
+                            <th>Total</th>
+                            <th>Submitted</th>
+                            <th>Approved</th>
+                            <th>Documents</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var claim in Model)
+                        {
+                            <tr>
+                                <td>@claim.LecturerName</td>
+                                <td>@claim.MonthYear.ToString("MMM yyyy")</td>
+                                <td>@claim.Hours</td>
+                                <td>R @claim.Rate</td>
+                                <td class="fw-bold text-success">R @claim.TotalAmount</td>
+                                <td>@claim.SubmitDate.ToString("dd MMM yyyy HH:mm")</td>
+                                <td>
+                                    @if (claim.Status == ClaimStatus.Approved)
+                                    {
+                                        <span class="badge bg-success">Approved</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">@claim.Status</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (claim.HasDocuments)
+                                    {
+                                        <span class="badge bg-success">📎 @claim.DocumentCount</span>
+                                        <a href="@Url.Action("ClaimDetails", "Coordinator", new { id = claim.ClaimId })" class="btn btn-sm btn-outline-info ms-1">View</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">No files</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="badge bg-success">@claim.Status</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary Section -->
+            <div class="mt-4 p-3 text-white rounded" style="background-color: #0074b7;">
+                <h6>Approved Claims Summary</h6>
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Total Approved Claims:</strong> @Model.Count
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Total Amount:</strong> R @Model.Sum(c => c.TotalAmount)
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Total Hours:</strong> @Model.Sum(c => c.Hours)
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5 class="text-muted">No approved claims yet</h5>
+                <p class="text-muted">Claims that have been approved will appear here once they complete the verification and approval process.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success mt-3">
+        @TempData["SuccessMessage"]
+    </div>
+}
